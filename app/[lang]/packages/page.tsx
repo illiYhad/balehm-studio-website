@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import QuoteCalculator from "@/components/QuoteCalculator";
-import { BUNDLE_GROUPS, priceText } from "@/lib/bundles";
+import { BUNDLE_GROUPS, priceText } from "@/lib/content";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
 
 type Props = { params: Promise<{ lang: string }> };

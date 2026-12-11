@@ -3,8 +3,7 @@
 import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitInquiry } from "@/app/actions";
-import { BUNDLE_GROUPS, ITEMS, quoteTotal } from "@/lib/bundles";
-import { PACKAGE_OPTIONS, TEMPLATES } from "@/lib/content";
+import { BUNDLE_GROUPS, ITEMS, PACKAGE_OPTIONS, TEMPLATES, quoteTotal } from "@/lib/content";
 import type { Dict, Lang } from "@/lib/i18n";
 import type { InquiryState } from "@/lib/inquiry";
 import { LINE_URL, hasValue } from "@/lib/site-config";

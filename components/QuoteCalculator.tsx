@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { BUNDLE_GROUPS, MAX_SEATS, priceText, quoteTotal, type Total } from "@/lib/bundles";
+import { BUNDLE_GROUPS, MAX_SEATS, priceText, quoteTotal, type Total } from "@/lib/content";
 import { localePath, type Dict, type Lang } from "@/lib/i18n";
 
 export default function QuoteCalculator({ lang, t }: { lang: Lang; t: Dict["bundles"] }) {

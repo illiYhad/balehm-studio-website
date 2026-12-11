@@ -59,3 +59,73 @@ export const TEMPLATES: Template[] = [
 export const HOME_TEMPLATES = ["T01", "T03", "T08", "T09", "T07", "T05", "T10", "T12"].map(
   (c) => TEMPLATES.find((t) => t.code === c)!,
 );
+
+// ราคาแพ็กเกจรวม (ตาราง PACKAGES_v3) + สูตรรวมยอด
+export type Unit = "once" | "month" | "person";
+export type Item = { id: string; min: number; max?: number; plus?: boolean; unit: Unit; poc?: boolean; tier?: boolean; split?: { once: number; month: number; monthMax: number } };
+
+export const BUNDLE_GROUPS: { group: string; items: Item[] }[] = [
+  { group: "buildDay", items: [{ id: "1a", min: 29000, unit: "once" }, { id: "1b", min: 40250, unit: "once" }] },
+  { group: "ceoClass", items: [{ id: "2a", min: 39000, unit: "once" }, { id: "2b", min: 94000, unit: "once", poc: true }] },
+  { group: "seminar", items: [{ id: "3", min: 9900, unit: "person" }] },
+  {
+    group: "agency",
+    items: [{ id: "4a", min: 19000, unit: "month" }, { id: "4b", min: 25000, unit: "month" }, { id: "4c", min: 44000, max: 94000, unit: "month" }],
+  },
+  {
+    group: "protocol",
+    items: [
+      { id: "5a", min: 55000, unit: "once", poc: true },
+      { id: "5b", min: 180000, max: 350000, unit: "once", tier: true },
+      { id: "5c", min: 450000, max: 850000, unit: "once", tier: true },
+      { id: "5d", min: 25000, max: 75000, unit: "month" },
+    ],
+  },
+  {
+    group: "web",
+    items: [
+      { id: "6a-starter", min: 11250, unit: "once" },
+      { id: "6a-business", min: 26250, unit: "once" },
+      { id: "6a-system", min: 45000, plus: true, unit: "once" },
+      { id: "6b", min: 40250, unit: "once" },
+      // ตารางแสดงยอดรวมเดือนแรก · ตัวคำนวณแยก เว็บ Business + Build Day Plus (ครั้งเดียว) กับ Monthly care (รายเดือน)
+      { id: "6c", min: 80250, max: 130250, unit: "once", split: { once: 55250, month: 25000, monthMax: 75000 } },
+      { id: "6d", min: 100000, plus: true, unit: "once", poc: true },
+    ],
+  },
+];
+
+export const ITEMS: Item[] = BUNDLE_GROUPS.flatMap((g) => g.items);
+export const POC_CREDIT = 55000;
+export const MAX_SEATS = 100;
+
+const fmt = (n: number) => n.toLocaleString("en-US");
+export const priceText = (p: { min: number; max?: number; plus?: boolean }) =>
+  p.max && p.max !== p.min ? `${fmt(p.min)}–${fmt(p.max)}` : `${fmt(p.min)}${p.plus ? "+" : ""}`;
+
+export type Total = { min: number; max: number; plus: boolean };
+
+/** รวมแยกจ่ายครั้งเดียว/รายเดือน · POC หักครั้งเดียวเมื่อต่อ Tier 1/2 */
+export function quoteTotal(ids: string[], seats = 1) {
+  const chosen = ITEMS.filter((i) => ids.includes(i.id));
+  const n = Math.min(MAX_SEATS, Math.max(1, Math.floor(seats) || 1));
+  const sum = (list: Item[]): Total =>
+    list.reduce<Total>(
+      (t, i) => {
+        const q = i.unit === "person" ? n : 1;
+        return { min: t.min + i.min * q, max: t.max + (i.max ?? i.min) * q, plus: t.plus || !!i.plus };
+      },
+      { min: 0, max: 0, plus: false },
+    );
+  const parts: Item[] = chosen.flatMap((i) =>
+    i.split
+      ? [
+          { id: i.id, min: i.split.once, unit: "once" },
+          { id: i.id, min: i.split.month, max: i.split.monthMax, unit: "month" },
+        ]
+      : [i],
+  );
+  const once = sum(parts.filter((i) => i.unit !== "month"));
+  const credit = chosen.some((i) => i.poc) && chosen.some((i) => i.tier) ? POC_CREDIT : 0;
+  return { once: { ...once, min: once.min - credit, max: once.max - credit }, month: sum(parts.filter((i) => i.unit === "month")), credit, seats: n };
+}

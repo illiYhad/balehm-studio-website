@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ITEMS, priceText, quoteTotal } from "../lib/bundles.ts";
+import { ITEMS, priceText, quoteTotal } from "../lib/content.ts";
 
 const price = (id) => priceText(ITEMS.find((i) => i.id === id));
 
