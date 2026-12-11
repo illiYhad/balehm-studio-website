@@ -198,6 +198,33 @@ footer .links a:hover { color: var(--text-primary) }
 .center-page { min-height: 60vh; display: flex; align-items: center; padding: var(--space-16) 0 }
 .center-page .wrap { display: flex; flex-direction: column; gap: var(--space-6); align-items: flex-start; width: 100% }
 
+/* packages + work filter */
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-8) }
+button.chip { color: var(--text-primary); font: inherit; cursor: pointer }
+button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: var(--accent-500); color: var(--text-on-accent) }
+.status { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 600; color: var(--text-secondary) }
+.status-live { border-color: rgba(34,197,94,.5); color: #4ADE80 }
+.status-prototype { border-color: var(--accent-500); color: var(--accent-400) }
+.bundle h2 { font-size: 22px }
+.bundle dl { margin: 0; display: flex; flex-direction: column; gap: var(--space-3) }
+.bundle dl > div { border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-3) }
+.bundle dt { font-size: 14px; color: var(--text-secondary) }
+.bundle dd { margin: 0; color: var(--text-secondary); font-size: 14px }
+.bundle dd b { font-family: var(--font-display); font-size: 26px; color: var(--text-primary); font-variant-numeric: tabular-nums }
+.bundle dd.extra { font-size: 13px }
+.all-extra { margin-top: var(--space-8) }
+.calc { margin-top: var(--space-12); display: flex; flex-direction: column; gap: var(--space-6) }
+.calc-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-6) }
+.calc fieldset { border: 0; margin: 0; padding: 0; min-width: 0 }
+.calc legend { font-weight: 600; margin-bottom: var(--space-2); padding: 0 }
+.calc-list label { display: grid; grid-template-columns: 20px minmax(0,1fr); column-gap: var(--space-3); align-items: start; padding: var(--space-2) 0; cursor: pointer }
+.calc-list input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--accent-500) }
+.calc-list label b { grid-column: 2; font-size: 14px; color: var(--text-secondary); font-weight: 500 }
+.calc-seats { max-width: 220px }
+.calc-total p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); margin: var(--space-2) 0 0 }
+.calc-total p b { font-family: var(--font-display); font-size: 24px; font-variant-numeric: tabular-nums }
+.calc .btn { align-self: flex-start }
+
 @media (min-width: 901px) {
   .step:not(:last-child)::after { content: ""; position: absolute; top: 44px; left: 80px; right: calc(-1 * var(--space-4)); height: 1px; background: linear-gradient(90deg, rgba(229,38,45,.5), rgba(229,38,45,.15)) }
 }
@@ -218,6 +245,7 @@ footer .links a:hover { color: var(--text-primary) }
   .nav-end { gap: var(--space-3) }
   .bonus { grid-template-columns: 1fr }
   .price .amt { font-size: 48px }
+  .calc-list { grid-template-columns: 1fr }
   .page-head { padding: var(--space-12) 0 var(--space-8) }
 }
 @media (max-width: 420px) {

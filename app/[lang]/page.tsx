@@ -4,7 +4,8 @@ import { Building2, House, LayoutDashboard, Trophy, type LucideIcon } from "luci
 import { ContactSection } from "@/components/ContactSection";
 import { TemplateShot } from "@/components/TemplateShot";
 import { TrustStats } from "@/components/TrustStats";
-import { HOME_TEMPLATES, PACKAGES, PORTFOLIO, SERVICES } from "@/lib/content";
+import WorkGrid from "@/components/WorkGrid";
+import { HOME_TEMPLATES, PACKAGES, SERVICES } from "@/lib/content";
 import { getDict, isLang, localePath } from "@/lib/i18n";
 import { LINE_URL, hasValue } from "@/lib/site-config";
 import { notFound } from "next/navigation";
@@ -120,6 +121,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <p className="muted">{t.pricing.bonusText}</p>
             </div>
           </div>
+          <p className="all-extra">
+            <Link className="btn btn-ghost" href={localePath(lang, "/packages")}>
+              {t.bundles.link}
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -130,22 +136,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <h2>{t.work.title}</h2>
             <p className="muted">{t.work.lead}</p>
           </div>
-          <div className="pf">
-            {PORTFOLIO.map((w, i) => {
-              const text = t.work.items[i];
-              return (
-                <a className="card" href={w.url} target="_blank" rel="noopener" key={w.url}>
-                  <div className="shot">
-                    <Image src={w.img} alt={text.name} fill sizes="(max-width: 900px) 100vw, 380px" />
-                  </div>
-                  <div className="meta">
-                    <h3>{text.name}</h3>
-                    <small>{text.meta}</small>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
+          <WorkGrid work={t.work} />
         </div>
       </section>
 

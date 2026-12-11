@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitInquiry } from "@/app/actions";
+import { BUNDLE_GROUPS, ITEMS, quoteTotal } from "@/lib/bundles";
 import { PACKAGE_OPTIONS, TEMPLATES } from "@/lib/content";
 import type { Dict, Lang } from "@/lib/i18n";
 import type { InquiryState } from "@/lib/inquiry";
@@ -11,7 +12,19 @@ import { LINE_URL, hasValue } from "@/lib/site-config";
 export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
   const [state, action, pending] = useActionState<InquiryState, FormData>(submitInquiry, null);
   // /templates → "เลือกแบบนี้" ส่ง ?template=T01 มา
-  const templateParam = useSearchParams().get("template");
+  const params = useSearchParams();
+  const templateParam = params.get("template");
+  // /packages → "ขอใบเสนอราคา" ส่ง ?quote=1a,3&seats=2 มา · รับเฉพาะรหัสที่มีจริง
+  const seats = quoteTotal([], Number(params.get("seats"))).seats;
+  const quoted = (params.get("quote") ?? "")
+    .split(",")
+    .flatMap((id) => {
+      const group = BUNDLE_GROUPS.find((g) => g.group === id);
+      if (group) return [t.bundles.groups[group.group as keyof typeof t.bundles.groups].title];
+      if (!ITEMS.some((i) => i.id === id)) return [];
+      return [id === "3" ? `${t.bundles.items[id]} (${seats} ${t.bundles.seatsWord})` : t.bundles.items[id]];
+    });
+  const prefill = quoted.length ? `${t.bundles.prefill} ${quoted.join(", ")}` : "";
   const picked = TEMPLATES.find((tp) => tp.code === templateParam);
   const f = t.form;
 
@@ -34,7 +47,7 @@ export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
       <div className="field">
         <label htmlFor="f-package">{f.package}</label>
         {/* value = PACKAGE_OPTIONS เดิม (server เช็ค) · ป้ายแปลตามภาษา */}
-        <select id="f-package" name="package" defaultValue={PACKAGE_OPTIONS[0]}>
+        <select id="f-package" name="package" key={prefill} defaultValue={prefill ? PACKAGE_OPTIONS[PACKAGE_OPTIONS.length - 1] : PACKAGE_OPTIONS[0]}>
           {PACKAGE_OPTIONS.map((p, i) => (
             <option key={p} value={p}>
               {f.packageLabels[i] ?? p}
@@ -53,7 +66,7 @@ export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
       )}
       <div className="field">
         <label htmlFor="f-message">{f.message}</label>
-        <textarea id="f-message" name="message" placeholder={f.messagePh} maxLength={2000} />
+        <textarea id="f-message" key={prefill} defaultValue={prefill} name="message" placeholder={f.messagePh} maxLength={2000} />
       </div>
       <div className="hp" aria-hidden="true">
         <label htmlFor="f-website">{f.honeypot}</label>

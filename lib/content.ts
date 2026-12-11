@@ -1,12 +1,5 @@
 // ข้อมูลที่ใช้ร่วมทุกภาษา: ตัวเลข ราคา รหัส URL รูป ไอคอน · ข้อความอยู่ใน lib/i18n/{th,en}.ts (ลำดับต้องตรงกัน)
 
-export const TRUST = [
-  { icon: "Globe", num: "6" },
-  { icon: "ShieldCheck", num: "100%" },
-  { icon: "Rocket", num: "7" },
-  { icon: "Bot", num: "3" },
-];
-
 export const SERVICES = [{ icon: "Building2" }, { icon: "House" }, { icon: "Trophy" }, { icon: "LayoutDashboard" }];
 
 export const PACKAGES = [
@@ -20,13 +13,24 @@ export type PackageKey = (typeof PACKAGES)[number]["key"];
 /** ค่าใน select ของฟอร์ม (ตรงกับ design) — server ตรวจว่าอยู่ในรายการนี้ · ป้ายแสดงผลแปลได้ แต่ value ต้องคงเดิม */
 export const PACKAGE_OPTIONS = ["Starter 11,250", "Business 26,250", "System 45,000+", "ยังไม่แน่ใจ"] as const;
 
-export const PORTFOLIO = [
-  { img: "/pf/aiko.jpg", url: "https://www.muuhouserealestase465.com" },
-  { img: "/pf/pattaya.jpg", url: "https://pattaya.balehmstudio.com" },
-  { img: "/pf/praksa.jpg", url: "https://praksa-esports-2026.vercel.app" },
-  { img: "/pf/boonsai.jpg", url: "https://boonsai-apartment.vercel.app" },
-  { img: "/pf/luminary.jpg", url: "https://luminary-global.vercel.app" },
-  { img: "/pf/zodiac.jpg", url: "https://www.zodiacleaguetournaments.com" },
+/** status "closed" = ลิงก์เปิดไม่ได้แล้ว จึงไม่ทำเป็นลิงก์ */
+export type WorkStatus = "live" | "demo" | "prototype" | "closed";
+export type WorkType = "property" | "event" | "business" | "platform";
+
+export const PORTFOLIO: { img: string; url: string; type: WorkType; status: WorkStatus }[] = [
+  { img: "/pf/aiko.jpg", url: "https://www.muuhouserealestase465.com", type: "property", status: "live" },
+  { img: "/pf/pattaya.jpg", url: "https://pattaya.balehmstudio.com", type: "event", status: "closed" },
+  { img: "/pf/praksa.jpg", url: "https://praksa-esports-2026.vercel.app", type: "event", status: "closed" },
+  { img: "/pf/boonsai.jpg", url: "https://boonsai-apartment.vercel.app", type: "business", status: "live" },
+  { img: "/pf/luminary.jpg", url: "https://luminary-global.vercel.app", type: "business", status: "live" },
+  { img: "/pf/zodiac.jpg", url: "https://www.zodiacleaguetournaments.com", type: "platform", status: "live" },
+];
+
+export const TRUST = [
+  { icon: "Globe", num: String(PORTFOLIO.filter((w) => w.status === "live").length) },
+  { icon: "ShieldCheck", num: "100%" },
+  { icon: "Rocket", num: "7" },
+  { icon: "Bot", num: "3" },
 ];
 
 export type Template = {
