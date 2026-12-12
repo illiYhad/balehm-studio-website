@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { ITEMS, priceText, quoteTotal } from "../lib/content.ts";
 
@@ -35,4 +36,10 @@ test("6c แยกจ่ายครั้งเดียวกับราย�
 
 test("จำนวนที่นั่งผิดรูป = 1", () => {
   for (const bad of [0, -3, NaN]) assert.equal(quoteTotal(["3"], bad).once.min, 9900);
+});
+
+test("การ์ดเว็บ + AI ไม่โฆษณาฟีเจอร์ที่ยังส่งมอบไม่ได้ (Link Hub)", () => {
+  for (const lang of ["th", "en"]) {
+    assert.ok(!readFileSync(new URL(`../lib/i18n/${lang}.ts`, import.meta.url), "utf8").includes("Link Hub"), lang);
+  }
 });

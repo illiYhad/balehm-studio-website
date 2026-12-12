@@ -91,7 +91,7 @@ export const en: Dict = {
       seminar: { title: "Seminar Plus", points: ["One hands-on day with teaching assistants", "Two AIs working as a pair: builder and reviewer", "Build a dashboard and a work assistant in class", "Skill set, OKR templates and review-gate templates", "Recording · 30 days of support"] },
       agency: { title: "Agency Plus monthly", points: ["Content plan, or marketing advice and ad management", "Images, video and captions produced with AI", "Artwork checked before publishing", "Posting schedule and actual-versus-target reports"] },
       protocol: { title: "Balehm Protocol", badge: "Now taking our first POC", points: ["14-day POC, fully credited to Tier 1/2 if you continue", "Tier 1: organisational memory and context", "Tier 2: an AI team that works as a system", "Monthly care"] },
-      web: { title: "Web + AI", points: ["Starter / Business / System websites", "Reply assistant and lead capture", "Admin page for quote requests · click counter · Link Hub"] },
+      web: { title: "Web + AI", points: ["Starter / Business / System websites", "Reply assistant and lead capture"] },
     },
     items: {
       "1a": "Build Day Plus", "1b": "Build Day Plus + Starter website", "2a": "CEO Private Class Plus", "2b": "Class Plus + 14-day POC", "3": "Seminar Plus per person",

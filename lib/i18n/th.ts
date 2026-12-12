@@ -91,7 +91,7 @@ export const th = {
       seminar: { title: "Seminar Plus", points: ["1 วันลงมือทำจริง มีผู้ช่วยสอน", "ใช้ AI 2 ตัวคู่กัน ตัวสร้างและตัวตรวจ", "สร้างแดชบอร์ดและระบบช่วยงานในคลาส", "ชุดสกิล เทมเพลต OKR และแม่แบบด่านตรวจ", "วิดีโอย้อนหลัง · ดูแล 30 วัน"] },
       agency: { title: "Agency Plus รายเดือน", points: ["แผนคอนเทนต์ หรือปรึกษาการตลาด/ดูแลโฆษณา", "ภาพ วิดีโอ แคปชัน ผลิตด้วย AI", "ตรวจอาร์ตก่อนลง", "แผนโพสต์พร้อมตาราง และรายงานยอดจริงเทียบเป้า"] },
       protocol: { title: "Balehm Protocol", badge: "เปิดรับ POC แรก", points: ["POC 14 วัน หักเข้า Tier 1/2 เต็มจำนวนถ้าทำต่อ", "Tier 1 ความจำและบริบทขององค์กร", "Tier 2 ทีม AI ทำงานเป็นระบบ", "Monthly care ดูแลรายเดือน"] },
-      web: { title: "เว็บ + AI", points: ["เว็บ Starter / Business / System", "ผู้ช่วยตอบและรับใบสนใจ", "หน้าแอดมินดูใบขอราคา · ตัวนับคลิก · Link Hub"] },
+      web: { title: "เว็บ + AI", points: ["เว็บ Starter / Business / System", "ผู้ช่วยตอบและรับใบสนใจ"] },
     },
     items: {
       "1a": "Build Day Plus", "1b": "Build Day Plus + เว็บ Starter", "2a": "CEO Private Class Plus", "2b": "Class Plus + POC 14 วัน", "3": "Seminar Plus ต่อคน",
