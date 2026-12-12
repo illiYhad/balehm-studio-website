@@ -1,0 +1,75 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { BUNDLE_GROUPS, MAX_SEATS, priceText, quoteTotal, type Total } from "@/lib/content";
+import { localePath, type Dict, type Lang } from "@/lib/i18n";
+
+export default function QuoteCalculator({ lang, t }: { lang: Lang; t: Dict["bundles"] }) {
+  const [ids, setIds] = useState<string[]>([]);
+  const [seats, setSeats] = useState(1);
+  const total = quoteTotal(ids, seats);
+  const amount = (v: Total) => priceText({ min: v.min, max: v.max, plus: v.plus });
+
+  return (
+    <div className="calc card">
+      <h2>{t.calc.title}</h2>
+      <div className="calc-list">
+        {BUNDLE_GROUPS.map((g) => (
+          <fieldset key={g.group}>
+            <legend>{t.groups[g.group as keyof typeof t.groups].title}</legend>
+            {g.items.map((i) => (
+              <label key={i.id}>
+                <input
+                  type="checkbox"
+                  checked={ids.includes(i.id)}
+                  onChange={(e) => setIds(e.target.checked ? [...ids, i.id] : ids.filter((x) => x !== i.id))}
+                />
+                <span>{t.items[i.id]}</span>
+                <b>
+                  {priceText(i)} {t.unit[i.unit]}
+                </b>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+      {ids.includes("3") && (
+        <div className="field calc-seats">
+          <label htmlFor="seats">{t.calc.seats}</label>
+          <input id="seats" type="number" inputMode="numeric" min={1} max={MAX_SEATS} value={seats} onChange={(e) => setSeats(Number(e.target.value))} />
+        </div>
+      )}
+      <div className="calc-total" role="status">
+        {!ids.length && <p className="muted">{t.calc.empty}</p>}
+        {total.once.max > 0 && (
+          <p>
+            <span>{t.calc.once}</span>
+            <b>
+              {amount(total.once)} {t.unit.once}
+            </b>
+          </p>
+        )}
+        {total.month.max > 0 && (
+          <p>
+            <span>{t.calc.month}</span>
+            <b>
+              {amount(total.month)} {t.unit.month}
+            </b>
+          </p>
+        )}
+        {total.credit > 0 && (
+          <p className="muted">
+            {t.calc.credit}: {total.credit.toLocaleString("en-US")} {t.unit.once}
+          </p>
+        )}
+        <p className="muted">{t.note}</p>
+      </div>
+      {ids.length > 0 && (
+        <Link className="btn btn-primary" href={localePath(lang, `/?quote=${ids.join(",")}&seats=${total.seats}#contact`)}>
+          {t.calc.fill}
+        </Link>
+      )}
+    </div>
+  );
+}

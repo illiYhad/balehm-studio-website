@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { PORTFOLIO } from "@/lib/content";
+import WorkGrid from "@/components/WorkGrid";
 import { alternatesFor, getDict, isLang } from "@/lib/i18n";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -30,23 +29,7 @@ export default async function WorkPage({ params }: Props) {
       </div>
       <div className="page-body">
         <div className="wrap">
-          <div className="pf">
-            {PORTFOLIO.map((w, i) => {
-              const text = t.work.items[i];
-              return (
-                <a className="card" href={w.url} target="_blank" rel="noopener" key={w.url}>
-                  <div className="shot">
-                    <Image src={w.img} alt={text.name} fill sizes="(max-width: 900px) 100vw, 380px" />
-                  </div>
-                  <div className="meta">
-                    <h3>{text.name}</h3>
-                    <small>{text.meta}</small>
-                    <span className="go">{w.url.replace(/^https:\/\/(www\.)?/, "")} ↗</span>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
+          <WorkGrid work={t.work} filter />
         </div>
       </div>
     </>

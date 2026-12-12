@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import QuoteCalculator from "@/components/QuoteCalculator";
+import { BUNDLE_GROUPS, priceText } from "@/lib/content";
+import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
+
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const t = getDict(lang);
+  return { title: t.bundles.metaTitle, description: t.bundles.metaDescription, alternates: alternatesFor(lang, "/packages") };
+}
+
+export default async function PackagesPage({ params }: Props) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const t = getDict(lang).bundles;
+  return (
+    <>
+      <div className="page-head">
+        <div className="wrap">
+          <div className="section-head">
+            <span className="eyebrow">{t.eyebrow}</span>
+            <h1>{t.title}</h1>
+            <p className="muted">{t.lead}</p>
+            <p className="muted">{t.note}</p>
+          </div>
+        </div>
+      </div>
+      <div className="page-body">
+        <div className="wrap">
+          <div className="grid-3">
+            {BUNDLE_GROUPS.map((g) => {
+              const text = t.groups[g.group as keyof typeof t.groups];
+              return (
+                <div className="card price-card bundle" key={g.group}>
+                  <h2>{text.title}</h2>
+                  {"badge" in text && <span className="status status-prototype">{text.badge}</span>}
+                  <dl>
+                    {g.items.map((i) => (
+                      <div key={i.id}>
+                        <dt>{t.items[i.id]}</dt>
+                        <dd>
+                          <b>{priceText(i)}</b> {t.unit[i.unit]}
+                        </dd>
+                        {t.bonus[i.id] && <dd className="extra">{t.bonus[i.id]}</dd>}
+                      </div>
+                    ))}
+                  </dl>
+                  <ul>
+                    {text.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  <Link className="btn btn-ghost" href={localePath(lang, `/?quote=${g.group}#contact`)}>
+                    {t.quote}
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+          <p className="muted all-extra">{t.allExtra}</p>
+          <QuoteCalculator lang={lang} t={t} />
+        </div>
+      </div>
+    </>
+  );
+}

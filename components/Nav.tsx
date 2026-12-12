@@ -14,6 +14,7 @@ export function Nav({ lang, t }: { lang: Lang; t: Dict }) {
           <span>BALEHM TECH STUDIO</span>
         </Link>
         <div className="menu">
+          <Link href={localePath(lang, "/packages")}>{t.nav.menu.packages}</Link>
           {MENU.map((m) => (
             <Link key={m} href={localePath(lang, `/#${m}`)}>
               {t.nav.menu[m]}
