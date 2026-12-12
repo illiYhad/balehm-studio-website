@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { langPaths } from "@/components/lang-paths";
 import type { Lang } from "@/lib/i18n";
 
 /** TH | EN · อยู่หน้าเดิมของอีกภาษา (/templates ↔ /en/templates) · ไม่จำค่า (ไม่มี cookie/localStorage) */
 export function LangSwitch({ lang, label }: { lang: Lang; label: string }) {
-  const path = usePathname() || "/";
-  const thPath = path === "/en" ? "/" : path.startsWith("/en/") ? path.slice(3) : path;
-  const enPath = thPath === "/" ? "/en" : `/en${thPath}`;
+  const { th: thPath, en: enPath } = langPaths(usePathname());
   return (
     <div className="lang" role="group" aria-label={label}>
       <Link href={thPath} lang="th" hrefLang="th" aria-current={lang === "th" ? "true" : undefined}>
