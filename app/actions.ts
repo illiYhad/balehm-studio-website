@@ -12,12 +12,33 @@ async function clientIpHash(): Promise<string> {
   return createHash("sha256").update(`bts:${ip}`).digest("hex").slice(0, 32);
 }
 
+/** ไม่ export: ไฟล์ "use server" ทุกฟังก์ชันที่ export เรียกจากเบราว์เซอร์ได้ · ส่งข้อมูลฟอร์มไป Apps Script · ผลสำเร็จตัดสินจาก JSON ok === true เท่านั้น (ไม่ใช่ res.ok) · HTML/พัง/หมดเวลา = false */
+async function postInquiry(url: string, payload: Record<string, unknown>, timeoutMs = 10000): Promise<boolean> {
+  try {
+    // Apps Script ตอบ POST ด้วย 302 ไป googleusercontent → fetch ตาม redirect เอง
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      redirect: "follow",
+      cache: "no-store",
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    // เช็กก่อน res.json(): หน้า error ของ Google เป็น HTML ต้องตกเป็น FAIL ไม่ throw
+    if (!res.ok || !(res.headers.get("content-type") ?? "").includes("application/json")) return false;
+    const data: unknown = await res.json().catch(() => null);
+    return typeof data === "object" && data !== null && (data as { ok?: unknown }).ok === true;
+  } catch {
+    return false;
+  }
+}
+
 /**
- * ฟอร์มขอใบเสนอราคา — มี SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY → บันทึกตาราง inquiries (supabase/001_inquiries.sql)
- * ไม่มี env → ไม่ error แจ้งให้ทัก LINE แทน · ใช้ REST ของ Supabase ตรง ๆ (ใบงานไม่อนุญาตเพิ่มแพ็กเกจ supabase-js)
+ * ฟอร์มขอใบเสนอราคา (K-BTS-SPLIT.1) — มี INQUIRY_WEBHOOK_URL + INQUIRY_WEBHOOK_SECRET → ส่งไป Apps Script เขียนลง Google Sheet
+ * (integrations/apps-script/) · ไม่มี env → ไม่ error แจ้งให้ทัก LINE แทน · เลิกใช้ตาราง Supabase inquiries แล้ว (docs/legacy/)
  */
 export async function submitInquiry(_prev: InquiryState, form: FormData): Promise<InquiryState> {
-  // ภาษาของข้อความตอบกลับเท่านั้น (hidden lang) · ไม่บันทึกลงตาราง
+  // ภาษาของข้อความตอบกลับเท่านั้น (hidden lang) · ไม่บันทึกลงชีต
   const lang = String(form.get("lang") ?? "");
   const m = getDict(isLang(lang) ? lang : "th").inquiry;
   const OK = m.ok;
@@ -30,35 +51,22 @@ export async function submitInquiry(_prev: InquiryState, form: FormData): Promis
   const parsed = validateInquiry(form, m);
   if (!parsed.ok) return { ok: false, message: parsed.message };
 
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return { ok: false, fallback: true, message: CLOSED };
+  const url = process.env.INQUIRY_WEBHOOK_URL?.trim();
+  const secret = process.env.INQUIRY_WEBHOOK_SECRET;
+  if (!url || !secret) return { ok: false, fallback: true, message: CLOSED };
 
   const v = parsed.value;
-  try {
-    const res = await fetch(`${url}/rest/v1/inquiries`, {
-      method: "POST",
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify({
-        name: v.name,
-        contact: v.contact,
-        business: v.business,
-        package: v.package,
-        template_code: v.template,
-        message: v.message,
-        consent_at: new Date().toISOString(),
-        ip_hash: await clientIpHash(),
-      }),
-      cache: "no-store",
-    });
-    if (!res.ok) return { ok: false, fallback: true, message: FAIL };
-  } catch {
-    return { ok: false, fallback: true, message: FAIL };
-  }
+  const saved = await postInquiry(url, {
+    secret,
+    name: v.name,
+    contact: v.contact,
+    business: v.business,
+    package: v.package,
+    template_code: v.template,
+    message: v.message,
+    consent_at: new Date().toISOString(),
+    ip_hash: await clientIpHash(),
+  });
+  if (!saved) return { ok: false, fallback: true, message: FAIL };
   return { ok: true, message: OK };
 }
