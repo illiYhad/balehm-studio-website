@@ -35,7 +35,7 @@ function doPost(e) {
     return reply_({ ok: false, error: "busy" });
   }
   try {
-    sheet_().appendRow(row);
+    writeTextRow_(sheet_(), row);
   } catch (err) {
     return reply_({ ok: false, error: "append_failed" });
   } finally {
@@ -62,6 +62,15 @@ function sheet_() {
   var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) sh.appendRow(COLUMNS);
   return sh;
+}
+
+/** เขียนแถวถัดไปเป็นข้อความล้วน ไม่ให้ชีตแปลงเบอร์โทรเป็นตัวเลข (เลข 0 นำหน้าหาย) · เรียกภายใน lock เท่านั้น */
+function writeTextRow_(sh, row) {
+  var r = sh.getLastRow() + 1;
+  if (r > sh.getMaxRows()) sh.insertRowAfter(sh.getMaxRows());
+  sh.getRange(r, 1, 1, row.length).setNumberFormat("@").setValues([row]);
+  // ให้แถวลงชีตจริงก่อนปล่อย lock ไม่งั้นคำขอถัดไปอาจได้เลขแถวเดิม
+  SpreadsheetApp.flush();
 }
 
 /** กันสูตรชีต: ค่าที่ขึ้นต้น = + - @ tab หรือ carriage return เติม ' นำหน้าให้เป็นข้อความ */

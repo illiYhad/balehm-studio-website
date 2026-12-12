@@ -44,7 +44,11 @@
 ⑭ เปิดเว็บ กรอกฟอร์มทดสอบ 1 ครั้ง → ต้องมีแถวใหม่ในแท็บ `inquiries` + อีเมลแจ้ง
 
 ## ถ้าแก้โค้ดสคริปต์ภายหลัง
-**Deploy → Manage deployments (จัดการการทำให้ใช้งานได้)** → ดินสอ → Version (เวอร์ชัน): **New version (เวอร์ชันใหม่)** → Deploy · URL เดิมใช้ต่อได้ ไม่ต้องแก้ Vercel
+① เปิดชีต `BTS Inquiries` → **Extensions (ส่วนขยาย) → Apps Script**
+② ลบโค้ดเดิมใน `Code.gs` → วางโค้ดใหม่จาก `inquiry-webhook.gs` ทับ → **Save project (บันทึกโปรเจกต์)**
+③ **Deploy (ทำให้ใช้งานได้) → Manage deployments (จัดการการทำให้ใช้งานได้)** → ดินสอ → Version (เวอร์ชัน): **New version (เวอร์ชันใหม่)** → **Deploy (ทำให้ใช้งานได้)**
+
+URL เดิมใช้ต่อได้ ไม่ต้องแก้ Vercel
 
 ## เปลี่ยนรหัสลับ
 แก้ค่า `INQUIRY_SECRET` ใน Script Properties และ `INQUIRY_WEBHOOK_SECRET` ใน Vercel ให้ตรงกัน → Redeploy บน Vercel · ไม่ตรงกัน = ฟอร์มขึ้นให้ทัก LINE และไม่บันทึกแถว
