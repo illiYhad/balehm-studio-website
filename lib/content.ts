@@ -64,13 +64,14 @@ export const HOME_TEMPLATES = ["T01", "T03", "T08", "T09", "T07", "T05", "T10", 
 export type Unit = "once" | "month" | "person";
 export type Item = { id: string; min: number; max?: number; plus?: boolean; unit: Unit; poc?: boolean; tier?: boolean; split?: { once: number; month: number; monthMax: number } };
 
-export const BUNDLE_GROUPS: { group: string; img: string; items: Item[] }[] = [
+export const BUNDLE_GROUPS: { group: string; img: string; imgEn?: string; items: Item[] }[] = [
   { group: "buildDay", img: "/pkg/pkg-buildday.png", items: [{ id: "1a", min: 29000, unit: "once" }, { id: "1b", min: 40250, unit: "once" }] },
   { group: "ceoClass", img: "/pkg/pkg-ceoclass.png", items: [{ id: "2a", min: 39000, unit: "once" }, { id: "2b", min: 94000, unit: "once", poc: true }] },
   { group: "seminar", img: "/pkg/pkg-seminar.png", items: [{ id: "3", min: 9900, unit: "person" }] },
   {
     group: "agency",
     img: "/pkg/pkg-agency.png",
+    imgEn: "/pkg/pkg-agency_en.png",
     items: [{ id: "4a", min: 19000, unit: "month" }, { id: "4b", min: 25000, unit: "month" }, { id: "4c", min: 44000, max: 94000, unit: "month" }],
   },
   {
@@ -86,6 +87,7 @@ export const BUNDLE_GROUPS: { group: string; img: string; items: Item[] }[] = [
   {
     group: "web",
     img: "/pkg/pkg-web.png",
+    imgEn: "/pkg/pkg-web_en.png",
     items: [
       { id: "6a-starter", min: 11250, unit: "once" },
       { id: "6a-business", min: 26250, unit: "once" },
