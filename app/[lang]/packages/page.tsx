@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import QuoteCalculator from "@/components/QuoteCalculator";
@@ -37,6 +38,7 @@ export default async function PackagesPage({ params }: Props) {
               const text = t.groups[g.group as keyof typeof t.groups];
               return (
                 <div className="card price-card bundle" key={g.group}>
+                  <Image className="bundle-img" src={(lang === "en" && g.imgEn) || g.img} alt={text.title} width={1600} height={900} sizes="(max-width: 768px) 100vw, 33vw" />
                   <h2>{text.title}</h2>
                   {"badge" in text && <span className="status status-prototype">{text.badge}</span>}
                   <dl>

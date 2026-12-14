@@ -206,6 +206,7 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .status-live { border-color: rgba(34,197,94,.5); color: #4ADE80 }
 .status-prototype { border-color: var(--accent-500); color: var(--accent-400) }
 .bundle h2 { font-size: 22px }
+.bundle-img { display: block; width: calc(100% + 2 * var(--space-6)); max-width: none; height: auto; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0; border-radius: calc(var(--radius-outer) - 1px) calc(var(--radius-outer) - 1px) 0 0 }
 .bundle dl { margin: 0; display: flex; flex-direction: column; gap: var(--space-3) }
 .bundle dl > div { border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-3) }
 .bundle dt { font-size: 14px; color: var(--text-secondary) }
