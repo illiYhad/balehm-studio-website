@@ -6,33 +6,13 @@ import { getDict, isLang } from "@/lib/i18n";
 import { callbackMessage, validateCallback } from "@/lib/callback";
 import { AGENCY_BUDGET_RANGES, CALLBACK_SOURCES, CALLBACK_TIMES, CONTACT_TOPICS, NEWS_POLICY_READY } from "@/lib/content";
 import { validateInquiry, type InquiryState } from "@/lib/inquiry";
+import { postInquiry, requestIdFrom } from "@/lib/webhook";
 
 async function clientIpHash(): Promise<string> {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
   // เก็บแค่แฮช ไม่เก็บ IP ดิบ (PDPA · สูตรเดียวกับ Aiko)
   return createHash("sha256").update(`bts:${ip}`).digest("hex").slice(0, 32);
-}
-
-/** ไม่ export: ไฟล์ "use server" ทุกฟังก์ชันที่ export เรียกจากเบราว์เซอร์ได้ · ส่งข้อมูลฟอร์มไป Apps Script · ผลสำเร็จตัดสินจาก JSON ok === true เท่านั้น (ไม่ใช่ res.ok) · HTML/พัง/หมดเวลา = false */
-async function postInquiry(url: string, payload: Record<string, unknown>, timeoutMs = 10000): Promise<boolean> {
-  try {
-    // Apps Script ตอบ POST ด้วย 302 ไป googleusercontent → fetch ตาม redirect เอง
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      redirect: "follow",
-      cache: "no-store",
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-    // เช็กก่อน res.json(): หน้า error ของ Google เป็น HTML ต้องตกเป็น FAIL ไม่ throw
-    if (!res.ok || !(res.headers.get("content-type") ?? "").includes("application/json")) return false;
-    const data: unknown = await res.json().catch(() => null);
-    return typeof data === "object" && data !== null && (data as { ok?: unknown }).ok === true;
-  } catch {
-    return false;
-  }
 }
 
 /**
@@ -46,6 +26,7 @@ export async function submitInquiry(_prev: InquiryState, form: FormData): Promis
   const OK = m.ok;
   const FAIL = m.fail;
   const CLOSED = m.closed;
+  const UNSURE = m.unsure;
 
   // กับดักบอท: ช่องซ่อนที่คนจริงไม่เห็น
   if (String(form.get("website") ?? "") !== "") return { ok: true, message: OK };
@@ -68,8 +49,10 @@ export async function submitInquiry(_prev: InquiryState, form: FormData): Promis
     message: v.message,
     consent_at: new Date().toISOString(),
     ip_hash: await clientIpHash(),
+    request_id: requestIdFrom(form.get("request_id")) ?? undefined,
   });
-  if (!saved) return { ok: false, fallback: true, message: FAIL };
+  if (saved === "unsure") return { ok: false, fallback: true, message: UNSURE };
+  if (saved === "fail") return { ok: false, fallback: true, message: FAIL };
   return { ok: true, message: OK };
 }
 
@@ -110,7 +93,9 @@ export async function submitCallback(_prev: InquiryState, form: FormData): Promi
     topic: v.topic,
     callback_time: v.callbackTime,
     news_consent: v.newsConsent ? "yes" : "no",
+    request_id: requestIdFrom(form.get("request_id")) ?? undefined,
   });
-  if (!saved) return { ok: false, fallback: true, message: m.fail };
+  if (saved === "unsure") return { ok: false, fallback: true, message: m.unsure };
+  if (saved === "fail") return { ok: false, fallback: true, message: m.fail };
   return { ok: true, message: m.ok };
 }
