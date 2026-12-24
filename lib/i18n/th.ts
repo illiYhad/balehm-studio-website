@@ -414,6 +414,8 @@ export const th = {
     monthTitle: "จ่ายรายเดือน",
     credit: "หักค่า POC ที่จ่ายแล้ว (เมื่อทำต่อ Tier 1/2)",
     beforeVat: "ราคาไม่รวม VAT",
+    totalOnce: "รวมจ่ายครั้งเดียว",
+    totalMonth: "รวมจ่ายรายเดือน",
     vatLine: "VAT {rate}",
     total: "ยอดรวมหลังบวก VAT",
     whLine: "หัก ณ ที่จ่าย {rate} ของยอดก่อน VAT (ประมาณการ)",

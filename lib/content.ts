@@ -200,7 +200,7 @@ export const PACKAGE_CARE_DAYS: Record<PackageSlug, number | null> = {
 
 // ---- ใบสรุปราคาที่พิมพ์ได้ (K-BTS-REF.4) · ค่าที่รอข้อมูลพี่หยัด/ผู้ทำบัญชี อยู่ที่นี่ที่เดียว ----
 /** สตูดิโอจด VAT หรือไม่: "unknown" (ยังไม่ระบุ) / "no" = ไม่แสดง VAT และหัก ณ ที่จ่ายเลย · "yes" = แสดงตามกติกา */
-export const VAT_REGISTERED: "unknown" | "yes" | "no" = "unknown";
+export const VAT_REGISTERED: "unknown" | "yes" | "no" = "no";
 /** VAT 7% ใช้ถึง 30 ก.ย. 2570 (= 2027-09-30) · หลังวันนี้ไม่คิดจนกว่าจะแก้ค่านี้ */
 export const VAT = { rate: 0.07, validUntil: "2027-09-30" };
 /** หัก ณ ที่จ่ายค่าบริการ 3% เมื่อยอดก่อน VAT ต่อครั้งตั้งแต่ 1,000 บาท (อัตราในเอกสารต้นทางยังรอผู้ทำบัญชียืนยัน → แสดงเป็น "ประมาณการ" เสมอ) */

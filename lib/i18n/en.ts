@@ -411,6 +411,8 @@ export const en: Dict = {
     monthTitle: "Monthly payment",
     credit: "Less: POC already paid (when you continue to Tier 1/2)",
     beforeVat: "Price excluding VAT",
+    totalOnce: "One-time total",
+    totalMonth: "Monthly total",
     vatLine: "VAT {rate}",
     total: "Total including VAT",
     whLine: "Withholding tax {rate} of the amount before VAT (estimate)",

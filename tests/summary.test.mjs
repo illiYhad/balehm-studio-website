@@ -6,8 +6,8 @@ import { ITEMS, quoteTotal, VAT, WITHHOLDING, VAT_REGISTERED, AD_MANAGEMENT_ID }
 const A = (min, max = min, plus = false) => ({ min, max, plus });
 const base = { once: A(0), month: A(0), hasAdMgmt: false, payer: "company", vatRegistered: "yes", vatRate: VAT.rate, vatActive: true, whRate: WITHHOLDING.rate, whThreshold: WITHHOLDING.threshold };
 
-test("default is undecided, so no VAT and no withholding appear", () => {
-  assert.equal(VAT_REGISTERED, "unknown");
+test("default is not VAT-registered (K-BTS-REF.3b: was unknown), so no VAT and no withholding appear", () => {
+  assert.equal(VAT_REGISTERED, "no");
   for (const reg of ["unknown", "no"]) {
     const r = computeSummary({ ...base, vatRegistered: reg, once: A(29000) });
     assert.equal(r.once.vat, null);
@@ -110,4 +110,20 @@ test("default page text has no 7% and billing details never go into the URL", as
   assert.ok(!/summary[^\n]*\?/.test(calc.match(/href=\{localePath\(lang, "\/summary"\)\}/)[0]));
   const view = readFileSync(new URL("../components/SummaryView.tsx", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   assert.ok(!/\bfetch\s*\(|sendBeacon|XMLHttpRequest|localStorage|useSearchParams|router\.(push|replace)/.test(view));
+});
+
+test("default (not registered) totals use labels without VAT or withholding, TH + EN", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { th } = await import("../lib/i18n/th.ts");
+  const { en } = await import("../lib/i18n/en.ts");
+  assert.notEqual(VAT_REGISTERED, "yes");
+  assert.deepEqual([th.summary.totalOnce, th.summary.totalMonth], ["รวมจ่ายครั้งเดียว", "รวมจ่ายรายเดือน"]);
+  assert.deepEqual([en.summary.totalOnce, en.summary.totalMonth], ["One-time total", "Monthly total"]);
+  for (const l of [th.summary.totalOnce, th.summary.totalMonth, en.summary.totalOnce, en.summary.totalMonth]) assert.ok(!/VAT|หัก ณ|withhold/i.test(l));
+  const src = readFileSync(new URL("../components/SummaryView.tsx", import.meta.url), "utf8");
+  assert.match(src, /VAT_REGISTERED === "yes" \? s\.beforeVat : kind === "once" \? s\.totalOnce : s\.totalMonth/);
+  for (const reg of ["unknown", "no"]) {
+    const r = computeSummary({ ...base, vatRegistered: reg, once: A(29000) });
+    assert.equal(r.once.withholding.kind, "none");
+  }
 });

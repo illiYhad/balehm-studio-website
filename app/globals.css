@@ -337,13 +337,14 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .sum-billing h2 { font-size: 18px; margin: 0 }
 .sum-billing textarea { height: 96px }
 @media (max-width: 900px) { .sum-grid { grid-template-columns: minmax(0, 1fr) } .summary-sheet { padding: 20px } }
-@page { size: A4; margin: 14mm }
+/* margin 0 + padding บนแผ่นใบสรุป: ขอบกระดาษไม่ถูกทาสีโดย Chrome จึงเป็นสีดำถ้าใช้ @page margin */
+@page { size: A4; margin: 0 }
 @media print {
-  body:has(.summary-sheet) { background: #fff }
+  html.summary-print, html.summary-print body { background: #fff !important; color: #111 }
   body:has(.summary-sheet) .nav, body:has(.summary-sheet) footer, body:has(.summary-sheet) .float, .no-print { display: none !important }
   body:has(.summary-sheet) .page-body { padding: 0 }
   body:has(.summary-sheet) .wrap { max-width: none; padding: 0 }
   .sum-grid { display: block }
-  .summary-sheet { border-radius: 0; padding: 0; font-size: 12pt }
+  .summary-sheet { border-radius: 0; padding: 14mm; font-size: 12pt; overflow: visible; box-sizing: border-box; min-height: 297mm }
   .summary-sheet table, .summary-sheet .sum-block { break-inside: avoid }
 }

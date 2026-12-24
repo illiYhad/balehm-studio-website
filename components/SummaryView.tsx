@@ -32,6 +32,12 @@ export function SummaryView({ lang, t }: { lang: Lang; t: Dict }) {
     setToday(new Date());
   }, []);
 
+  // พื้นขาวตอนพิมพ์ต้องใส่ที่ html (ขอบกระดาษใช้สีของ html) · ถอดคลาสเมื่อออกจากหน้า
+  useEffect(() => {
+    document.documentElement.classList.add("summary-print");
+    return () => document.documentElement.classList.remove("summary-print");
+  }, []);
+
   const back = localePath(lang, "/packages");
   if (saved === undefined || !today) return <div className="page-body"><div className="wrap" /></div>;
   if (!saved) {
@@ -91,7 +97,7 @@ export function SummaryView({ lang, t }: { lang: Lang; t: Dict }) {
               </tr>
             )}
             <tr className="strong">
-              <td>{s.beforeVat}</td>
+              <td>{VAT_REGISTERED === "yes" ? s.beforeVat : kind === "once" ? s.totalOnce : s.totalMonth}</td>
               <td className="num">
                 {amt(p.base)} {s.unit[kind]}
               </td>
