@@ -190,8 +190,8 @@ export type ContactTopic = (typeof CONTACT_TOPICS)[number];
 export const CALLBACK_TIMES = ["any", "morning", "afternoon", "evening"] as const;
 /** เวลาตอบกลับของทีม · ว่าง = ซ่อนบรรทัด (รอข้อมูลจริง) */
 export const CONTACT_REPLY_TIME: L = { th: "", en: "" };
-/** ช่องรับข่าวสาร: false จนกว่าหน้า /privacy มีข้อความนโยบายจริง (ตอนนี้ยังไม่มี) */
-export const NEWS_POLICY_READY = false;
+/** ช่องรับข่าวสาร: เปิดได้เมื่อหน้า /privacy มีข้อ 6 (ข่าวสาร) ในนโยบาย · ช่องแยกจากช่องยินยอม และไม่ติ๊กไว้ก่อน */
+export const NEWS_POLICY_READY = true;
 /** ช่วงงบของ brief agency · ว่าง = ซ่อนช่อง · value ต้องไม่ซ้ำ */
 export const AGENCY_BUDGET_RANGES: { value: string; th: string; en: string }[] = [];
 /** ที่มาของฟอร์ม (ฝั่งเซิร์ฟเวอร์รับเฉพาะรายการนี้) */
