@@ -36,11 +36,11 @@ export default async function TemplatesPage({ params }: Props) {
       <div className="page-body">
         <div className="wrap">
           <div className="tpl tpl-full">
-            {TEMPLATES.map((tp) => {
+            {TEMPLATES.map((tp, ti) => {
               const text = t.templates.items[tp.code];
               return (
                 <div className="card" key={tp.code}>
-                  <TemplateShot t={tp} sizes="(max-width: 900px) 100vw, 380px" />
+                  <TemplateShot t={tp} sizes="(max-width: 900px) 100vw, 380px" priority={ti === 0} />
                   <div className="body">
                     <span className="code">{tp.code}</span>
                     <h3>{tp.name}</h3>

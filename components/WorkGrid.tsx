@@ -39,7 +39,7 @@ export default function WorkGrid({ lang, work, filter = false }: { lang: Lang; w
       )}
       {filter && shown.length === 0 && <p className="muted">{work.noResult}</p>}
       <div className="pf">
-        {shown.map((w) => {
+        {shown.map((w, wi) => {
           const d = details[w.slug];
           const fields = d ? visibleFields(d) : [];
           const internal = !!d;
@@ -47,7 +47,7 @@ export default function WorkGrid({ lang, work, filter = false }: { lang: Lang; w
           const body = (
             <>
               <div className="shot">
-                <Image src={w.img} alt={w.name} fill sizes="(max-width: 900px) 100vw, 380px" />
+                <Image src={w.img} alt={w.name} fill sizes="(max-width: 900px) 100vw, 380px" priority={wi === 0} />
               </div>
               <div className="meta">
                 <span className={`status status-${w.status}`}>{work.status[w.status]}</span>
