@@ -22,3 +22,7 @@ test("tap targets: nav, language switch, footer links, table-header links reach 
 test("footer leaves room for the floating LINE/phone buttons on phones", () => {
   assert.match(css, /@media \(max-width: 600px\) \{[^}]*footer \{ padding-bottom: calc\(var\(--space-12\) \+ 140px\) \}/);
 });
+
+test("privacy link under the callback/quote form reaches 44px without moving the text", () => {
+  assert.match(css, /\.form-policy a\.check-link \{[^}]*padding: 12px 0; margin: -12px 0/);
+});
