@@ -6,6 +6,7 @@ import { FloatButtons } from "@/components/FloatButtons";
 import { notFound } from "next/navigation";
 import { LANGS, alternatesFor, getDict, isLang, localePath, type Lang } from "@/lib/i18n";
 import { JsonLd } from "@/components/JsonLd";
+import { OG_IMAGE } from "@/lib/meta";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import { BRAND, LINE_URL, PHONE_TEL, SITE_URL, hasValue } from "@/lib/site-config";
 import "../globals.css";
@@ -56,8 +57,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       siteName: "Balehm Tech Studio",
       title: meta.title,
       description: meta.description,
+      images: [OG_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: meta.title, description: meta.description },
+    twitter: { card: "summary_large_image", title: meta.title, description: meta.description, images: [OG_IMAGE] },
   };
 }
 

@@ -6,6 +6,7 @@ import { CallbackForm } from "@/components/CallbackForm";
 import { CONTACT_REPLY_TIME, CONTACT_TOPICS } from "@/lib/content";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
 import { EMAIL, LINE_ID, LINE_URL, PHONE, PHONE_DISPLAY, PHONE_TEL, SITE_URL, hasValue } from "@/lib/site-config";
+import { OG_IMAGE } from "@/lib/meta";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = t.contactPage.metaTitle;
   const description = t.contactPage.metaDescription;
   const shareTitle = `${title} · Balehm Tech Studio`;
-  const images = [{ url: "/pkg/pkg-buildday.png", width: 1600, height: 900, alt: title }];
+  const images = [OG_IMAGE];
   return {
     title,
     description,

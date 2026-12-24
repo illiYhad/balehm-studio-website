@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { crumbs, packagesGraphLd } from "@/lib/jsonld-data";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site-config";
+import { OG_IMAGE } from "@/lib/meta";
 
 const pageOf = (group: string) => PACKAGE_PAGES.find((p) => p.group === group)?.slug;
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = t.bundles.metaTitle;
   const description = t.bundles.metaDescription;
   const shareTitle = `${title} · Balehm Tech Studio`;
-  const images = [{ url: "/pkg/pkg-buildday.png", width: 1600, height: 900, alt: title }];
+  const images = [OG_IMAGE];
   return {
     title,
     description,
