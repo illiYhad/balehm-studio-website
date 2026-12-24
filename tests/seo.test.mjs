@@ -70,13 +70,24 @@ test("every page in the built sitemap has a unique title and description, valid 
   }
 });
 
-test("privacy and terms are noindex and not in the sitemap (TH + EN)", { skip: !built && "no build output" }, () => {
+test("terms is noindex and not in the sitemap (TH + EN)", { skip: !built && "no build output" }, () => {
   const sm = readFileSync(root + "sitemap.xml.body", "utf8");
-  assert.ok(!/privacy|terms/.test(sm));
+  assert.ok(!/terms/.test(sm));
   assert.ok(!/lastmod/i.test(sm));
-  for (const f of ["th/privacy", "th/terms", "en/privacy", "en/terms"]) {
+  for (const f of ["th/terms", "en/terms"]) {
     const html = readFileSync(root + f + ".html", "utf8");
     assert.match(html, /<meta name="robots" content="noindex/);
+    assert.match(html, /<meta name="description" content="[^"]+"/);
+  }
+});
+
+test("privacy has real text: indexable and in the sitemap (TH + EN)", { skip: !built && "no build output" }, () => {
+  const sm = readFileSync(root + "sitemap.xml.body", "utf8");
+  assert.match(sm, /<loc>[^<]*\/privacy<\/loc>/);
+  assert.match(sm, /<loc>[^<]*\/en\/privacy<\/loc>/);
+  for (const f of ["th/privacy", "en/privacy"]) {
+    const html = readFileSync(root + f + ".html", "utf8");
+    assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(html), f);
     assert.match(html, /<meta name="description" content="[^"]+"/);
   }
 });
