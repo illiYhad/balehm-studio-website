@@ -330,6 +330,7 @@ export const th = {
     contact: "เบอร์โทร / LINE",
     contactPh: "สำหรับติดต่อกลับ",
     topic: "หัวข้อที่อยากคุย",
+    topicPh: "เลือกหัวข้อ",
     topicLabels: { buildDay: "Build Day Plus", ceoClass: "CEO Private Class Plus", seminar: "Seminar Plus", agency: "Agency Plus", protocol: "Balehm Protocol", web: "เว็บ + AI", other: "เรื่องอื่น ๆ" } as Record<string, string>,
     time: "ช่วงเวลาที่สะดวกให้โทรกลับ",
     timeLabels: { any: "เวลาไหนก็ได้", morning: "ช่วงเช้า", afternoon: "ช่วงบ่าย", evening: "ช่วงเย็น" } as Record<string, string>,

@@ -328,6 +328,7 @@ export const en: Dict = {
     contact: "Phone / LINE",
     contactPh: "How we reach you",
     topic: "What would you like to talk about",
+    topicPh: "Choose a topic",
     topicLabels: { buildDay: "Build Day Plus", ceoClass: "CEO Private Class Plus", seminar: "Seminar Plus", agency: "Agency Plus", protocol: "Balehm Protocol", web: "Website + AI", other: "Something else" } as Record<string, string>,
     time: "Best time for a call back",
     timeLabels: { any: "Any time", morning: "Morning", afternoon: "Afternoon", evening: "Evening" } as Record<string, string>,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { submitCallback } from "@/app/actions";
 import { AGENCY_BUDGET_RANGES, CALLBACK_TIMES, CONTACT_TOPICS, NEWS_POLICY_READY } from "@/lib/content";
 import type { Dict, Lang } from "@/lib/i18n";
@@ -9,30 +9,48 @@ import { LINE_URL, hasValue } from "@/lib/site-config";
 
 /** ฟอร์มให้ทีมโทรกลับ · source = ที่มา (ต้องอยู่ใน CALLBACK_SOURCES) · topic = หัวข้อที่ล็อกไว้ล่วงหน้า (ไม่ใส่ = ให้เลือกเอง) · brief = ช่องเล่าโจทย์ (+ ช่วงงบถ้ามีค่าใน content.ts) */
 export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: Lang; t: Dict; source: string; topic?: string; brief?: boolean }) {
-  const [state, action, pending] = useActionState<InquiryState, FormData>(submitCallback, null);
+  // ช่องทุกช่องเป็น controlled: React 19 ล้างฟอร์มทุกครั้งที่ action จบ (รวมส่งไม่สำเร็จ) · เก็บค่าไว้เองแล้วล้างเฉพาะตอนส่งสำเร็จ
+  const initial = { name: "", contact: "", topic: topic ?? "", time: "any", message: "", budget: "", consent: false, news: false };
+  const [v, setV] = useState(initial);
+  const set = <K extends keyof typeof initial>(k: K, val: (typeof initial)[K]) => setV((o) => ({ ...o, [k]: val }));
+  const [state, action, pending] = useActionState<InquiryState, FormData>(async (prev, fd) => {
+    const r = await submitCallback(prev, fd);
+    if (r?.ok) setV(initial);
+    return r;
+  }, null);
   const c = t.callback;
   const id = `cb-${source}`;
   return (
-    <form className="form card callback" action={action}>
+    <form
+      className="form card callback"
+      // ไม่ใช้ action={...} บนฟอร์ม: React 19 รีเซ็ตฟอร์มทุกครั้งที่ action จบ (ติ๊กยินยอม/เวลาที่เลือกหายแม้ส่งไม่สำเร็จ) · ส่งด้วย onSubmit แทน ค่าจึงอยู่ครบ
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        startTransition(() => action(fd));
+      }}
+    >
       <h2>{c.title}</h2>
       <p className="muted">{c.lead}</p>
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="source" value={source} />
       <div className="field">
         <label htmlFor={`${id}-name`}>{c.name}</label>
-        <input id={`${id}-name`} name="name" placeholder={c.namePh} required maxLength={60} autoComplete="name" />
+        <input id={`${id}-name`} name="name" value={v.name} onChange={(e) => set("name", e.target.value)} placeholder={c.namePh} required maxLength={60} autoComplete="name" />
       </div>
       <div className="field">
         <label htmlFor={`${id}-contact`}>{c.contact}</label>
-        <input id={`${id}-contact`} name="contact" placeholder={c.contactPh} required minLength={3} maxLength={100} autoComplete="tel" />
+        <input id={`${id}-contact`} name="contact" value={v.contact} onChange={(e) => set("contact", e.target.value)} placeholder={c.contactPh} required minLength={3} maxLength={100} autoComplete="tel" />
       </div>
       {topic ? (
         <input type="hidden" name="topic" value={topic} />
       ) : (
         <div className="field">
           <label htmlFor={`${id}-topic`}>{c.topic}</label>
-          <select id={`${id}-topic`} name="topic" defaultValue="" required>
-            <option value="" disabled></option>
+          <select id={`${id}-topic`} name="topic" value={v.topic} onChange={(e) => set("topic", e.target.value)} required>
+            <option value="" disabled>
+              {c.topicPh}
+            </option>
             {CONTACT_TOPICS.map((k) => (
               <option key={k} value={k}>
                 {c.topicLabels[k]}
@@ -43,7 +61,7 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
       )}
       <div className="field">
         <label htmlFor={`${id}-time`}>{c.time}</label>
-        <select id={`${id}-time`} name="callback_time" defaultValue="any">
+        <select id={`${id}-time`} name="callback_time" value={v.time} onChange={(e) => set("time", e.target.value)}>
           {CALLBACK_TIMES.map((k) => (
             <option key={k} value={k}>
               {c.timeLabels[k]}
@@ -54,13 +72,13 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
       {brief && (
         <div className="field">
           <label htmlFor={`${id}-message`}>{c.brief}</label>
-          <textarea id={`${id}-message`} name="message" placeholder={c.briefPh} maxLength={1700} />
+          <textarea id={`${id}-message`} name="message" value={v.message} onChange={(e) => set("message", e.target.value)} placeholder={c.briefPh} maxLength={1700} />
         </div>
       )}
       {brief && AGENCY_BUDGET_RANGES.length > 0 && (
         <div className="field">
           <label htmlFor={`${id}-budget`}>{c.budget}</label>
-          <select id={`${id}-budget`} name="budget" defaultValue="">
+          <select id={`${id}-budget`} name="budget" value={v.budget} onChange={(e) => set("budget", e.target.value)}>
             <option value="">{c.budgetNone}</option>
             {AGENCY_BUDGET_RANGES.map((b) => (
               <option key={b.value} value={b.value}>
@@ -71,12 +89,12 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
         </div>
       )}
       <label className="check">
-        <input type="checkbox" name="consent" required />
+        <input type="checkbox" name="consent" checked={v.consent} onChange={(e) => set("consent", e.target.checked)} required />
         <span>{c.consent}</span>
       </label>
       {NEWS_POLICY_READY && (
         <label className="check">
-          <input type="checkbox" name="news" />
+          <input type="checkbox" name="news" checked={v.news} onChange={(e) => set("news", e.target.checked)} />
           <span>{c.news}</span>
         </label>
       )}
