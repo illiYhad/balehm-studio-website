@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import { submitCallback } from "@/app/actions";
 import { AGENCY_BUDGET_RANGES, CALLBACK_TIMES, CONTACT_TOPICS, NEWS_POLICY_READY } from "@/lib/content";
 import type { Dict, Lang } from "@/lib/i18n";
@@ -12,6 +12,9 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
   // ช่องทุกช่องเป็น controlled: React 19 ล้างฟอร์มทุกครั้งที่ action จบ (รวมส่งไม่สำเร็จ) · เก็บค่าไว้เองแล้วล้างเฉพาะตอนส่งสำเร็จ
   const initial = { name: "", contact: "", topic: topic ?? "", time: "any", message: "", budget: "", consent: false, news: false };
   const [v, setV] = useState(initial);
+  // ก่อน hydrate ฟอร์มส่งแบบ native ได้ (ข้อมูลส่วนตัวจะไปอยู่ใน URL) → ล็อกปุ่มส่งจนกว่า JS พร้อม + method="post" กันหลุดลง URL
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const set = <K extends keyof typeof initial>(k: K, val: (typeof initial)[K]) => setV((o) => ({ ...o, [k]: val }));
   const [state, action, pending] = useActionState<InquiryState, FormData>(async (prev, fd) => {
     const r = await submitCallback(prev, fd);
@@ -23,6 +26,7 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
   return (
     <form
       className="form card callback"
+      method="post"
       // ไม่ใช้ action={...} บนฟอร์ม: React 19 รีเซ็ตฟอร์มทุกครั้งที่ action จบ (ติ๊กยินยอม/เวลาที่เลือกหายแม้ส่งไม่สำเร็จ) · ส่งด้วย onSubmit แทน ค่าจึงอยู่ครบ
       onSubmit={(e) => {
         e.preventDefault();
@@ -112,7 +116,7 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
           )}
         </div>
       )}
-      <button className="btn btn-primary" type="submit" disabled={pending}>
+      <button className="btn btn-primary" type="submit" disabled={pending || !ready}>
         {pending ? c.sending : c.submit}
       </button>
     </form>
