@@ -274,3 +274,5 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .detail-block ul { list-style: none; padding-left: 0 }
 .detail-block ul li::before { content: "✓"; color: var(--accent-400); font-weight: 700; margin-right: var(--space-2) }
 .detail-block ol { list-style: decimal }
+.detail-block ul.not-included li::before { content: "—"; color: var(--text-secondary) }
+.nav .btn { white-space: nowrap }

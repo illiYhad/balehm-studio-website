@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BUNDLE_GROUPS, PACKAGE_EXTRA, PACKAGE_PAGES, packagePage, priceText, visibleExtras } from "@/lib/content";
+import { BUNDLE_GROUPS, PACKAGE_EXTRA, fillPoc, PACKAGE_PAGES, packagePage, priceText, visibleExtras } from "@/lib/content";
 import type { ExtraKey } from "@/lib/content";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
-import { SITE_URL } from "@/lib/site-config";
+import { hasValue, LINE_URL, SITE_URL } from "@/lib/site-config";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -130,7 +130,7 @@ export default async function PackageDetailPage({ params }: Props) {
             <h2>{d.included}</h2>
             <ul>
               {page.included.map((x) => (
-                <li key={x}>{x}</li>
+                <li key={x}>{fillPoc(x)}</li>
               ))}
             </ul>
           </section>
@@ -150,7 +150,7 @@ export default async function PackageDetailPage({ params }: Props) {
           ))}
           <section className="card detail-block">
             <h2>{d.notIncluded}</h2>
-            <ul>
+            <ul className="not-included">
               {d.notIncludedList.map((x) => (
                 <li key={x}>{x}</li>
               ))}
@@ -160,9 +160,13 @@ export default async function PackageDetailPage({ params }: Props) {
             <Link className="btn btn-primary" href={localePath(lang, `/?quote=${group.group}#contact`)}>
               {d.quote}
             </Link>
-            <Link className="btn btn-ghost" href={localePath(lang, "/#contact")}>
+            <a
+              className="btn btn-ghost"
+              href={hasValue(LINE_URL) ? LINE_URL : localePath(lang, "/#contact")}
+              {...(hasValue(LINE_URL) ? { target: "_blank", rel: "noopener" } : {})}
+            >
               {d.contact}
-            </Link>
+            </a>
           </div>
         </div>
       </div>

@@ -42,3 +42,11 @@ test("built pages show the same prices as content.ts (skipped when no build)", (
     }
   }
 });
+
+test("POC amount comes from POC_CREDIT, never typed into the dictionaries", async () => {
+  const { POC_CREDIT, fillPoc } = await import("../lib/content.ts");
+  const raw = JSON.stringify([th, en]);
+  assert.ok(!raw.includes(POC_CREDIT.toLocaleString("en-US")), "literal amount found in i18n");
+  assert.ok(raw.includes("{poc}"));
+  assert.equal(fillPoc("({poc})"), `(${POC_CREDIT.toLocaleString("en-US")})`);
+});

@@ -102,6 +102,8 @@ export const BUNDLE_GROUPS: { group: string; img: string; imgEn?: string; items:
 
 export const ITEMS: Item[] = BUNDLE_GROUPS.flatMap((g) => g.items);
 export const POC_CREDIT = 55000;
+/** ข้อความที่มี {poc} → ใส่ยอด POC จาก POC_CREDIT (แก้ราคาที่เดียว) */
+export const fillPoc = (s: string) => s.replace(/\{poc\}/g, POC_CREDIT.toLocaleString("en-US"));
 export const MAX_SEATS = 100;
 
 const fmt = (n: number) => n.toLocaleString("en-US");
