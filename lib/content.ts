@@ -134,3 +134,39 @@ export function quoteTotal(ids: string[], seats = 1) {
   const credit = chosen.some((i) => i.poc) && chosen.some((i) => i.tier) ? POC_CREDIT : 0;
   return { once: { ...once, min: once.min - credit, max: once.max - credit }, month: sum(parts.filter((i) => i.unit === "month")), credit, seats: n };
 }
+
+// หน้ารายละเอียดต่อแพ็กเกจ: slug ใน URL ↔ กลุ่มในตารางราคา (ราคาอ่านจาก BUNDLE_GROUPS ที่เดียวกับตัวคำนวณ)
+export const PACKAGE_PAGES = [
+  { slug: "build-day", group: "buildDay" },
+  { slug: "ceo-class", group: "ceoClass" },
+  { slug: "seminar", group: "seminar" },
+  { slug: "agency", group: "agency" },
+  { slug: "protocol", group: "protocol" },
+  { slug: "web-ai", group: "web" },
+] as const;
+
+export type PackageSlug = (typeof PACKAGE_PAGES)[number]["slug"];
+export const packagePage = (slug: string) => PACKAGE_PAGES.find((p) => p.slug === slug);
+
+/** ข้อมูลที่รอพี่หยัด: ว่าง = หน้าไม่แสดงหัวข้อนั้นเลย · ใส่ข้อมูลที่นี่ที่เดียว (ข้อความ 2 ภาษาในตัว) */
+export type L = { th: string; en: string };
+export type DetailExtra = {
+  schedule: { time: string; text: L }[];
+  prepare: L[];
+  area: L[];
+  faq: { q: L; a: L }[];
+  takeaway: L[];
+};
+export const EMPTY_EXTRA: DetailExtra = { schedule: [], prepare: [], area: [], faq: [], takeaway: [] };
+export const PACKAGE_EXTRA: Record<PackageSlug, DetailExtra> = {
+  "build-day": EMPTY_EXTRA,
+  "ceo-class": EMPTY_EXTRA,
+  seminar: EMPTY_EXTRA,
+  agency: EMPTY_EXTRA,
+  protocol: EMPTY_EXTRA,
+  "web-ai": EMPTY_EXTRA,
+};
+export const EXTRA_KEYS = ["schedule", "prepare", "area", "faq", "takeaway"] as const;
+export type ExtraKey = (typeof EXTRA_KEYS)[number];
+/** หัวข้อที่มีข้อมูลจริง (ว่าง = ซ่อน) */
+export const visibleExtras = (extra: DetailExtra): ExtraKey[] => EXTRA_KEYS.filter((k) => extra[k].length > 0);
