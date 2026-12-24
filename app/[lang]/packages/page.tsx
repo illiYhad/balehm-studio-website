@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import QuoteCalculator from "@/components/QuoteCalculator";
-import { BUNDLE_GROUPS, priceText } from "@/lib/content";
+import { BUNDLE_GROUPS, PACKAGE_PAGES, priceText } from "@/lib/content";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site-config";
+
+const pageOf = (group: string) => PACKAGE_PAGES.find((p) => p.group === group)?.slug;
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -78,6 +80,11 @@ export default async function PackagesPage({ params }: Props) {
                       <li key={p}>{p}</li>
                     ))}
                   </ul>
+                  {pageOf(g.group) && (
+                    <Link className="btn btn-ghost" href={localePath(lang, `/packages/${pageOf(g.group)}`)}>
+                      {t.detail.view}
+                    </Link>
+                  )}
                   <Link className="btn btn-ghost" href={localePath(lang, `/?quote=${g.group}#contact`)}>
                     {t.quote}
                   </Link>
