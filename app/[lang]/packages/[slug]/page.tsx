@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CallbackForm } from "@/components/CallbackForm";
 import { BUNDLE_GROUPS, PACKAGE_EXTRA, fillPoc, PACKAGE_PAGES, packagePage, priceText, visibleExtras } from "@/lib/content";
 import type { ExtraKey } from "@/lib/content";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
@@ -168,6 +169,7 @@ export default async function PackageDetailPage({ params }: Props) {
               {d.contact}
             </a>
           </div>
+          <CallbackForm lang={lang} t={getDict(lang)} source={`package-${meta.slug}`} topic={group.group} brief={meta.slug === "agency"} />
         </div>
       </div>
     </>

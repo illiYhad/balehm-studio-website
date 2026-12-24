@@ -7,6 +7,7 @@ const PAGES: { path: string; changeFrequency: "weekly" | "monthly" | "yearly"; p
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/packages", changeFrequency: "monthly", priority: 0.9 },
   ...PACKAGE_PAGES.map((p) => ({ path: `/packages/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
+  { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
   { path: "/templates", changeFrequency: "monthly", priority: 0.8 },
   { path: "/work", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },

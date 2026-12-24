@@ -172,3 +172,17 @@ export const EXTRA_KEYS = ["schedule", "prepare", "area", "faq", "takeaway"] as 
 export type ExtraKey = (typeof EXTRA_KEYS)[number];
 /** หัวข้อที่มีข้อมูลจริง (ว่าง = ซ่อน) */
 export const visibleExtras = (extra: DetailExtra): ExtraKey[] => EXTRA_KEYS.filter((k) => extra[k].length > 0);
+
+// ---- ฟอร์มโทรกลับ / หน้า /contact (K-BTS-REF.2) · ค่าที่รอพี่หยัดอยู่ที่นี่ที่เดียว · ว่าง = ไม่แสดง ----
+/** หัวข้อที่อยากคุย: 6 แพ็กเกจ (รหัส = group ในตารางราคา) + other */
+export const CONTACT_TOPICS = ["buildDay", "ceoClass", "seminar", "agency", "protocol", "web", "other"] as const;
+export type ContactTopic = (typeof CONTACT_TOPICS)[number];
+export const CALLBACK_TIMES = ["any", "morning", "afternoon", "evening"] as const;
+/** เวลาตอบกลับของทีม · ว่าง = ซ่อนบรรทัด (รอข้อมูลจริง) */
+export const CONTACT_REPLY_TIME: L = { th: "", en: "" };
+/** ช่องรับข่าวสาร: false จนกว่าหน้า /privacy มีข้อความนโยบายจริง (ตอนนี้ยังไม่มี) */
+export const NEWS_POLICY_READY = false;
+/** ช่วงงบของ brief agency · ว่าง = ซ่อนช่อง · value ต้องไม่ซ้ำ */
+export const AGENCY_BUDGET_RANGES: { value: string; th: string; en: string }[] = [];
+/** ที่มาของฟอร์ม (ฝั่งเซิร์ฟเวอร์รับเฉพาะรายการนี้) */
+export const CALLBACK_SOURCES: string[] = ["home", "contact", ...PACKAGE_PAGES.map((p) => `package-${p.slug}`)];
