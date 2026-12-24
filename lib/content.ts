@@ -1,6 +1,7 @@
 // ข้อมูลที่ใช้ร่วมทุกภาษา: ตัวเลข ราคา รหัส URL รูป ไอคอน · ข้อความอยู่ใน lib/i18n/{th,en}.ts (ลำดับต้องตรงกัน)
 
 import type { AreaInfo, PaymentInfo, SeminarRound } from "./blocks";
+import type { WorkDetail } from "./work";
 
 export const SERVICES = [{ icon: "Building2" }, { icon: "House" }, { icon: "Trophy" }, { icon: "LayoutDashboard" }];
 
@@ -16,17 +17,23 @@ export type PackageKey = (typeof PACKAGES)[number]["key"];
 export const PACKAGE_OPTIONS = ["Starter 11,250", "Business 26,250", "System 45,000+", "ยังไม่แน่ใจ"] as const;
 
 /** status "closed" = ลิงก์เปิดไม่ได้แล้ว จึงไม่ทำเป็นลิงก์ */
-export type WorkStatus = "live" | "demo" | "prototype" | "closed";
+export type WorkStatus = "live" | "demo" | "prototype" | "closed" | "internal" | "legacy";
+/** ไม่มีลิงก์ออก: ปิดเว็บแล้ว / ใช้ภายใน */
+export const NO_LINK_STATUS: WorkStatus[] = ["closed", "internal"];
 export type WorkType = "property" | "event" | "business" | "platform";
 
-export const PORTFOLIO: { img: string; url: string; type: WorkType; status: WorkStatus }[] = [
-  { img: "/pf/aiko.jpg", url: "https://www.muuhouserealestase465.com", type: "property", status: "live" },
-  { img: "/pf/pattaya.jpg", url: "https://pattaya.balehmstudio.com", type: "event", status: "closed" },
-  { img: "/pf/praksa.jpg", url: "https://praksa-esports-2026.vercel.app", type: "event", status: "closed" },
-  { img: "/pf/boonsai.jpg", url: "https://boonsai-apartment.vercel.app", type: "business", status: "live" },
-  { img: "/pf/luminary.jpg", url: "https://luminary-global.vercel.app", type: "business", status: "live" },
-  { img: "/pf/zodiac.jpg", url: "https://www.zodiacleaguetournaments.com", type: "platform", status: "live" },
+export const PORTFOLIO: { slug: string; img: string; url: string; type: WorkType; status: WorkStatus }[] = [
+  { slug: "aiko", img: "/pf/aiko.jpg", url: "https://www.muuhouserealestase465.com", type: "property", status: "live" },
+  { slug: "pattaya", img: "/pf/pattaya.jpg", url: "https://pattaya.balehmstudio.com", type: "event", status: "closed" },
+  { slug: "praksa", img: "/pf/praksa.jpg", url: "https://praksa-esports-2026.vercel.app", type: "event", status: "closed" },
+  { slug: "boonsai", img: "/pf/boonsai.jpg", url: "https://boonsai-apartment.vercel.app", type: "business", status: "live" },
+  { slug: "luminary", img: "/pf/luminary.jpg", url: "https://luminary-global.vercel.app", type: "business", status: "live" },
+  { slug: "zodiac", img: "/pf/zodiac.jpg", url: "https://www.zodiacleaguetournaments.com", type: "platform", status: "live" },
 ];
+
+/** หน้ารายละเอียดผลงาน (K-BTS-WORK.1) · คีย์ = slug ใน PORTFOLIO · ว่าง = การ์ดลิงก์ไปเว็บเดิมเหมือนเดิม
+ *  เนื้อหาจริงรอพี่หยัดเลือก · ห้ามเขียนโจทย์/ผลลัพธ์/ตัวเลขของลูกค้าเอง */
+export const WORK_DETAILS: Record<string, WorkDetail> = {};
 
 export const TRUST = [
   { icon: "Globe", num: String(PORTFOLIO.filter((w) => w.status === "live").length) },

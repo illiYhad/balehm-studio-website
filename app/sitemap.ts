@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { PACKAGE_PAGES } from "@/lib/content";
+import { PACKAGE_PAGES, WORK_DETAILS } from "@/lib/content";
+import { workDetails } from "@/lib/work";
 import { localePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -10,6 +11,8 @@ const PAGES: { path: string; changeFrequency: "weekly" | "monthly" | "yearly"; p
   { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
   { path: "/templates", changeFrequency: "monthly", priority: 0.8 },
   { path: "/work", changeFrequency: "monthly", priority: 0.8 },
+  // หน้ารายละเอียดผลงานจริงเท่านั้น (ตัวอย่างสำหรับตอนพัฒนาไม่อยู่ในนี้)
+  ...Object.keys(workDetails(WORK_DETAILS, null)).map((slug) => ({ path: `/work/${slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
 ];

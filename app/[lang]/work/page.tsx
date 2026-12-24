@@ -29,7 +29,7 @@ export default async function WorkPage({ params }: Props) {
       </div>
       <div className="page-body">
         <div className="wrap">
-          <WorkGrid work={t.work} filter />
+          <WorkGrid lang={lang} work={t.work} filter />
         </div>
       </div>
     </>

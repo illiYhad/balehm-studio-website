@@ -204,6 +204,7 @@ button.chip { color: var(--text-primary); font: inherit; cursor: pointer }
 button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: var(--accent-500); color: var(--text-on-accent) }
 .status { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 600; color: var(--text-secondary) }
 .status-live { border-color: rgba(34,197,94,.5); color: #4ADE80 }
+.status-internal, .status-legacy { color: var(--text-secondary) }
 .status-prototype { border-color: var(--accent-500); color: var(--accent-400) }
 .bundle h2 { font-size: 22px }
 .bundle-img { display: block; width: calc(100% + 2 * var(--space-6)); max-width: none; height: auto; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0; border-radius: calc(var(--radius-outer) - 1px) calc(var(--radius-outer) - 1px) 0 0 }
@@ -354,3 +355,17 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
   .summary-sheet { border-radius: 0; padding: 14mm; font-size: 12pt; overflow: visible; box-sizing: border-box; min-height: 297mm }
   .summary-sheet table, .summary-sheet .sum-block { break-inside: avoid }
 }
+
+/* คลังผลงาน (K-BTS-WORK.1 + REF.6) */
+.work-search { flex: 1 1 260px; max-width: 360px; margin: 0 }
+.work-search input { width: 100%; height: 48px }
+.pf-item { display: flex; flex-direction: column; gap: var(--space-3) }
+.pf-item .card { flex: 1 }
+.pf-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) }
+.pf-extra { display: block }
+.pf-list { margin: var(--space-2) 0 0; padding-left: var(--space-4); color: var(--text-secondary); font-size: 13px; line-height: 1.6 }
+.work-hero { position: relative; aspect-ratio: 16/10; border-radius: var(--radius-outer); overflow: hidden; background: var(--bg-card-800) }
+.work-hero img, .work-shot img { object-fit: cover }
+.work-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) }
+.work-shot { position: relative; aspect-ratio: 16/10; border-radius: var(--radius-inner); overflow: hidden; background: var(--bg-card-800) }
+@media (max-width: 900px) { .work-gallery { grid-template-columns: minmax(0, 1fr) } }

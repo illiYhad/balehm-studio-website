@@ -136,7 +136,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <h2>{t.work.title}</h2>
             <p className="muted">{t.work.lead}</p>
           </div>
-          <WorkGrid work={t.work} />
+          <WorkGrid lang={lang} work={t.work} />
         </div>
       </section>
 
