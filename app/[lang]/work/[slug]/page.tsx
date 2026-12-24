@@ -106,9 +106,9 @@ export default async function WorkDetailPage({ params }: Props) {
             <section className="card detail-block">
               <h2>{L.gallery}</h2>
               <div className="work-gallery">
-                {(d.gallery ?? []).filter(localImage).map((g) => (
+                {(d.gallery ?? []).filter(localImage).map((g, gi, all) => (
                   <div className="work-shot" key={g}>
-                    <Image src={g} alt={`${r.name} · ${g.split("/").pop()?.replace(/\.[a-z]+$/i, "")}`} fill sizes="(max-width: 900px) 100vw, 400px" />
+                    <Image src={g} alt={`${r.name} · ${L.gallery} ${gi + 1}/${all.length}`} fill sizes="(max-width: 900px) 100vw, 400px" />
                   </div>
                 ))}
               </div>

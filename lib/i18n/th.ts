@@ -10,6 +10,7 @@ export const th = {
   },
   nav: {
     aria: "เมนูหลัก",
+    skip: "ข้ามไปที่เนื้อหา",
     menu: { packages: "แพ็กเกจ", services: "บริการ", pricing: "ราคา", work: "ผลงาน", templates: "เทมเพลต", faq: "คำถาม" },
     cta: "ขอใบเสนอราคา",
     langAria: "เปลี่ยนภาษา",

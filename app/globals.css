@@ -3,7 +3,7 @@
 /* ค่าตั้งต้นจาก design/DESIGN_v1_home.html :root (ชื่อเดิม) · ฟอนต์มาจาก next/font/local ใน layout.tsx */
 :root {
   --bg-dominant-950: #0A0B0E; --bg-surface-900: #16191F; --bg-card-800: #20242C; --bg-elevated-700: #2A2F39; --bg-glass: rgba(255,255,255,.06);
-  --accent-500: #E5262D; --accent-400: #F0444A; --accent-600: #B91C22; --accent-soft: rgba(229,38,45,.14);
+  --accent-500: #E5262D; --accent-400: #F0444A; --accent-600: #B91C22; --accent-soft: rgba(229,38,45,.14); --accent-text: #F76A6F;
   --text-primary: #F5F6F8; --text-secondary: #A9AFBA; --text-on-accent: #FFFFFF;
   --border-subtle: rgba(255,255,255,.07); --border-strong: rgba(255,255,255,.12); --glow-accent: rgba(229,38,45,.18);
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
@@ -29,7 +29,7 @@ h3 { font-size: 20px; line-height: 1.45; font-weight: 600 }
 .muted { color: var(--text-secondary) }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 52px; padding: 0 var(--space-6); border-radius: var(--radius-pill); font-weight: 600; font-size: 16px; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: background-color .2s var(--ease-out-expo), border-color .2s var(--ease-out-expo), transform .2s var(--ease-out-expo) }
 .btn:active { transform: translateY(1px) }
-.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-400); outline-offset: 3px }
+.btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-400); outline-offset: 3px }
 .btn-primary { background: var(--accent-500); color: var(--text-on-accent) }
 .btn-primary:hover { background: var(--accent-600) }
 .btn-ghost { background: var(--bg-glass); border-color: rgba(255,255,255,.22); color: var(--text-primary); backdrop-filter: blur(8px) }
@@ -44,6 +44,11 @@ section + section::before { content: ""; position: absolute; top: 0; left: 0; ri
 .trust-band, #services, #templates, #process { background: var(--bg-surface-900) }
 #pricing, #faq, .contact { background: var(--bg-dominant-950) }
 .section-head { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-12); max-width: 720px }
+
+/* ลิงก์ข้ามไปเนื้อหา: ซ่อนนอกจอ เห็นเมื่อโฟกัสด้วย Tab */
+.skip-link { position: absolute; left: var(--space-4); top: -200px; z-index: 20; height: 44px; padding: 0 var(--space-6); display: inline-flex; align-items: center; border-radius: var(--radius-pill); background: var(--accent-500); color: var(--text-on-accent); font-weight: 600 }
+.skip-link:focus { top: var(--space-2) }
+main:focus { outline: none }
 
 /* nav */
 .nav { position: sticky; top: 0; background: rgba(11,12,15,.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); z-index: 10 }
@@ -87,7 +92,7 @@ html[lang="en"] body { font-family: var(--font-en) }
 /* services */
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-6) }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-6) }
-.card .tag { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-400); font-size: 13px; font-weight: 600; margin-bottom: var(--space-4) }
+.card .tag { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 600; margin-bottom: var(--space-4) }
 .card p { margin: var(--space-2) 0 0; color: var(--text-secondary) }
 .svc { transition: border-color .2s var(--ease-out-expo) }
 .svc:hover { border-color: rgba(229,38,45,.45) }
@@ -115,7 +120,7 @@ html[lang="en"] body { font-family: var(--font-en) }
 .pf .shot img { width: 100%; height: 100%; object-fit: cover }
 .pf .meta { padding: var(--space-4) var(--space-4) var(--space-3); display: flex; flex-direction: column; gap: var(--space-1) }
 .pf .meta small { color: var(--text-secondary); font-size: 13px; line-height: 1.6 }
-.pf .meta .go { color: var(--accent-400); font-size: 14px; font-weight: 600; margin-top: var(--space-2) }
+.pf .meta .go { color: var(--accent-text); font-size: 14px; font-weight: 600; margin-top: var(--space-2) }
 
 /* templates */
 .tpl { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-4) }
@@ -141,7 +146,7 @@ html[lang="en"] body { font-family: var(--font-en) }
 .tpl .lic { font-size: 12px; color: var(--text-secondary); background: var(--bg-glass); padding: 2px 8px; border-radius: var(--radius-pill); white-space: nowrap }
 .tpl.tpl-full { grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-6) }
 .tpl-full .body { padding: var(--space-4) var(--space-3) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2) }
-.tpl-full .code { font-family: var(--font-en); font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--accent-400) }
+.tpl-full .code { font-family: var(--font-en); font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--accent-text) }
 .tpl-full .row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; color: var(--text-secondary); font-size: 14px }
 .tpl-full .actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-2) }
 .tpl-full .actions .btn { height: 44px; padding: 0 var(--space-4); font-size: 15px }
@@ -169,6 +174,7 @@ html[lang="en"] body { font-family: var(--font-en) }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
 .picked { font-size: 14px; color: var(--text-secondary) }
 .picked b { color: var(--text-primary); font-weight: 600 }
+.form [role="status"]:empty { display: none }
 .notice { border-radius: var(--radius-inner); padding: var(--space-3) var(--space-4); font-size: 15px; display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start }
 .notice.ok { background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4) }
 .notice.warn { background: var(--accent-soft); border: 1px solid var(--accent-500) }
@@ -205,7 +211,7 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .status { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 600; color: var(--text-secondary) }
 .status-live { border-color: rgba(34,197,94,.5); color: #4ADE80 }
 .status-internal, .status-legacy { color: var(--text-secondary) }
-.status-prototype { border-color: var(--accent-500); color: var(--accent-400) }
+.status-prototype { border-color: var(--accent-500); color: var(--accent-text) }
 .bundle h2 { font-size: 22px }
 .bundle-img { display: block; width: calc(100% + 2 * var(--space-6)); max-width: none; height: auto; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0; border-radius: calc(var(--radius-outer) - 1px) calc(var(--radius-outer) - 1px) 0 0 }
 .bundle dl { margin: 0; display: flex; flex-direction: column; gap: var(--space-3) }
@@ -258,6 +264,8 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
+  .btn:active { transform: none }
+  .skip-link { transition: none }
   .btn, a.card, .menu a, .svc, .tpl .card, .tpl .shot img { transition: none }
   .tpl .card:hover { transform: none }
   .tpl .card:hover .shot img { object-position: top }
@@ -285,7 +293,7 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 /* ฟอร์มโทรกลับ + หน้า /contact (K-BTS-REF.2) */
 .callback h2 { font-size: 22px; margin: 0 }
 .check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 14px; color: var(--text-secondary); cursor: pointer }
-.check-link { color: var(--accent-400); text-decoration: underline; text-underline-offset: 3px }
+.check-link { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px }
 .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent-500) }
 .contact-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start }
 .contact-page .contact-side { display: flex; flex-direction: column; gap: var(--space-4) }

@@ -10,7 +10,7 @@ export function Nav({ lang, t }: { lang: Lang; t: Dict }) {
     <nav className="nav" aria-label={t.nav.aria}>
       <div className="wrap">
         <Link className="brand" href={localePath(lang, "/")}>
-          <Image src="/BTS_badge_256.png" alt="Balehm Tech Studio" width={40} height={40} priority />
+          <Image src="/BTS_badge_256.png" alt="" width={40} height={40} priority />
           <span>BALEHM TECH STUDIO</span>
         </Link>
         <div className="menu">

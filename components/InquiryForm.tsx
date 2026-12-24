@@ -74,17 +74,20 @@ export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
         <label htmlFor="f-website">{f.honeypot}</label>
         <input id="f-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      {state && (
-        <div className={`notice ${state.ok ? "ok" : "warn"}`} role="status">
-          <span>{state.message}</span>
-          {state.fallback && hasValue(LINE_URL) && (
-            <a className="btn btn-primary" href={LINE_URL} target="_blank" rel="noopener">
-              {f.lineFallback}
-            </a>
-          )}
-        </div>
-      )}
-      <button className="btn btn-primary" type="submit" disabled={pending}>
+      {/* กล่องประกาศผลอยู่ใน DOM ตลอด (aria-live) เพื่อให้โปรแกรมอ่านจอประกาศเมื่อข้อความเข้ามา */}
+      <div id="f-result" role="status" aria-live="polite" className={state ? `notice ${state.ok ? "ok" : "warn"}` : undefined}>
+        {state && (
+          <>
+            <span>{state.message}</span>
+            {state.fallback && hasValue(LINE_URL) && (
+              <a className="btn btn-primary" href={LINE_URL} target="_blank" rel="noopener">
+                {f.lineFallback}
+              </a>
+            )}
+          </>
+        )}
+      </div>
+      <button className="btn btn-primary" type="submit" disabled={pending} aria-describedby="f-result">
         {pending ? f.sending : f.submit}
       </button>
     </form>

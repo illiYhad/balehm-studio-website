@@ -10,12 +10,12 @@ export function FloatButtons({ t }: { t: Dict }) {
     <div className="float">
       {line && (
         <a className="btn btn-primary" href={LINE_URL} target="_blank" rel="noopener" aria-label="LINE">
-          L
+          <span aria-hidden="true">L</span>
         </a>
       )}
       {phone && (
         <a className="btn btn-ghost" href={PHONE_TEL} aria-label={t.float.phone}>
-          ☎
+          <span aria-hidden="true">☎</span>
         </a>
       )}
     </div>
