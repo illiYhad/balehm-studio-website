@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CallbackForm } from "@/components/CallbackForm";
-import { BUNDLE_GROUPS, PACKAGE_EXTRA, fillPoc, PACKAGE_PAGES, packagePage, priceText, visibleExtras } from "@/lib/content";
+import { SeminarRounds } from "@/components/SeminarRounds";
+import { bangkokToday, hasArea, hasPayment } from "@/lib/blocks";
+import { BUNDLE_GROUPS, PACKAGE_AREA, PACKAGE_EXTRA, PAYMENT_INFO, SEMINAR_ROUNDS, fillPoc, PACKAGE_PAGES, packagePage, priceText, visibleExtras } from "@/lib/content";
 import type { ExtraKey } from "@/lib/content";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
 import { hasValue, LINE_URL, SITE_URL } from "@/lib/site-config";
@@ -53,6 +55,8 @@ export default async function PackageDetailPage({ params }: Props) {
   const groupText = t.groups[group.group as keyof typeof t.groups];
   const extra = PACKAGE_EXTRA[meta.slug];
   const shown = visibleExtras(extra);
+  const area = PACKAGE_AREA[meta.slug];
+  const blocks = d.blocks;
 
   const renderExtra = (k: ExtraKey) => {
     switch (k) {
@@ -143,6 +147,31 @@ export default async function PackageDetailPage({ params }: Props) {
               ))}
             </ol>
           </section>
+          {meta.slug === "seminar" && <SeminarRounds lang={lang} t={d} rounds={SEMINAR_ROUNDS} buildDay={bangkokToday(new Date())} />}
+          {hasArea(area) && (
+            <section className="card detail-block" data-block="area">
+              {area.areas.length > 0 && (
+                <>
+                  <h2>{blocks.areaTitle}</h2>
+                  <ul>
+                    {area.areas.map((x) => (
+                      <li key={x.th}>{x[lang]}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {area.travel.length > 0 && (
+                <>
+                  <h2>{blocks.travelTitle}</h2>
+                  <ul>
+                    {area.travel.map((x) => (
+                      <li key={x.th}>{x[lang]}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </section>
+          )}
           {shown.map((k) => (
             <section className="card detail-block" key={k} data-extra={k}>
               <h2>{d.extras[k]}</h2>
@@ -157,6 +186,31 @@ export default async function PackageDetailPage({ params }: Props) {
               ))}
             </ul>
           </section>
+          {hasPayment(PAYMENT_INFO) && (
+            <section className="card detail-block" data-block="payment">
+              <h2>{blocks.paymentTitle}</h2>
+              {PAYMENT_INFO.methods.length > 0 && (
+                <>
+                  <h3>{blocks.methods}</h3>
+                  <ul>
+                    {PAYMENT_INFO.methods.map((x) => (
+                      <li key={x.th}>{x[lang]}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {PAYMENT_INFO.invoice.length > 0 && (
+                <>
+                  <h3>{blocks.invoice}</h3>
+                  <ul>
+                    {PAYMENT_INFO.invoice.map((x) => (
+                      <li key={x.th}>{x[lang]}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </section>
+          )}
           <div className="detail-cta">
             <Link className="btn btn-primary" href={localePath(lang, `/?quote=${group.group}#contact`)}>
               {d.quote}

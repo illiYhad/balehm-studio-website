@@ -1,5 +1,7 @@
 // ข้อมูลที่ใช้ร่วมทุกภาษา: ตัวเลข ราคา รหัส URL รูป ไอคอน · ข้อความอยู่ใน lib/i18n/{th,en}.ts (ลำดับต้องตรงกัน)
 
+import type { AreaInfo, PaymentInfo, SeminarRound } from "./blocks";
+
 export const SERVICES = [{ icon: "Building2" }, { icon: "House" }, { icon: "Trophy" }, { icon: "LayoutDashboard" }];
 
 export const PACKAGES = [
@@ -172,6 +174,14 @@ export const EXTRA_KEYS = ["schedule", "prepare", "area", "faq", "takeaway"] as 
 export type ExtraKey = (typeof EXTRA_KEYS)[number];
 /** หัวข้อที่มีข้อมูลจริง (ว่าง = ซ่อน) */
 export const visibleExtras = (extra: DetailExtra): ExtraKey[] => EXTRA_KEYS.filter((k) => extra[k].length > 0);
+
+// ---- บล็อกรอบสัมมนา / พื้นที่บริการ / วิธีชำระ (K-BTS-REF.5) · ค่าจริงว่างทั้งหมด รอข้อมูลพี่หยัด · ว่าง = ไม่แสดงอะไรเลย ----
+/** รอบสัมมนา (หน้า seminar) · รอบที่เลยวันปิดรับตามเวลาไทยหายเอง */
+export const SEMINAR_ROUNDS: SeminarRound[] = [];
+/** พื้นที่บริการและค่าเดินทางต่อแพ็กเกจ · แพ็กเกจที่ไม่มีคีย์ = ไม่แสดง */
+export const PACKAGE_AREA: Partial<Record<PackageSlug, AreaInfo>> = {};
+/** วิธีชำระและใบกำกับภาษี (แสดงท้ายหน้าแพ็กเกจทุกหน้าเมื่อมีข้อมูล) */
+export const PAYMENT_INFO: PaymentInfo = { methods: [], invoice: [] };
 
 // ---- ฟอร์มโทรกลับ / หน้า /contact (K-BTS-REF.2) · ค่าที่รอพี่หยัดอยู่ที่นี่ที่เดียว · ว่าง = ไม่แสดง ----
 /** หัวข้อที่อยากคุย: 6 แพ็กเกจ (รหัส = group ในตารางราคา) + other */

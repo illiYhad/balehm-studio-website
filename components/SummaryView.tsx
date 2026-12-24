@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AD_MANAGEMENT_ID, ITEMS, MAX_SEATS, SUMMARY_STORAGE_KEY, VAT, VAT_REGISTERED, WITHHOLDING, quoteTotal } from "@/lib/content";
 import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import { parseSavedSelection } from "@/lib/blocks";
 import { amtText, bangkokYmd, computeSummary, lineItems, vatIsActive, type Amt, type Payer, type PaymentLine } from "@/lib/summary";
 
 type Saved = { ids: string[]; seats: number };
@@ -19,12 +20,7 @@ export function SummaryView({ lang, t }: { lang: Lang; t: Dict }) {
   useEffect(() => {
     let v: Saved | null = null;
     try {
-      const raw = JSON.parse(sessionStorage.getItem(SUMMARY_STORAGE_KEY) ?? "null");
-      if (raw && Array.isArray(raw.ids)) {
-        const ids = (raw.ids as unknown[]).filter((x): x is string => typeof x === "string" && ITEMS.some((i) => i.id === x));
-        const seats = Math.min(MAX_SEATS, Math.max(1, Math.floor(Number(raw.seats)) || 1));
-        if (ids.length) v = { ids, seats };
-      }
+      v = parseSavedSelection(JSON.parse(sessionStorage.getItem(SUMMARY_STORAGE_KEY) ?? "null"), ITEMS.map((i) => i.id), MAX_SEATS);
     } catch {
       v = null;
     }

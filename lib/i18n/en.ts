@@ -148,6 +148,20 @@ export const en: Dict = {
       notIncludedList: ["Cloud costs (hosting, database), paid directly to the provider", "AI usage fees that depend on how much you use"],
       quote: "Request a quote for this package",
       contact: "Talk to us on LINE",
+      blocks: {
+        roundsTitle: "Open rounds",
+        date: "Date",
+        time: "Time",
+        place: "Venue",
+        map: "View map",
+        seats: "{n} seats",
+        closes: "Registration closes {date}",
+        areaTitle: "Service area",
+        travelTitle: "Travel fee",
+        paymentTitle: "Payment methods and tax invoice",
+        methods: "How to pay",
+        invoice: "Tax invoice",
+      },
       extras: { schedule: "Schedule for the day", prepare: "What to prepare", area: "Venue and travel", faq: "Frequently asked questions", takeaway: "What you take home" },
       pages: {
         "build-day": {

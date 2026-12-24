@@ -270,6 +270,9 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .detail-prices dt, .detail-faq dt { font-size: 14px; color: var(--text-secondary) }
 .detail-prices dd, .detail-faq dd { margin: 0; color: var(--text-secondary); font-size: 14px }
 .detail-prices dd b { font-family: var(--font-display); font-size: 26px; color: var(--text-primary); font-variant-numeric: tabular-nums }
+.detail-block h3 { font-size: 16px; margin: var(--space-4) 0 var(--space-2); color: var(--text-primary) }
+.rounds li { line-height: 1.6 }
+.rounds a { color: var(--accent-400) }
 .detail-cta { display: flex; flex-wrap: wrap; gap: var(--space-3) }
 .detail-block ul { list-style: none; padding-left: 0 }
 .detail-block ul li::before { content: "✓"; color: var(--accent-400); font-weight: 700; margin-right: var(--space-2) }
@@ -337,8 +340,10 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .sum-billing h2 { font-size: 18px; margin: 0 }
 .sum-billing textarea { height: 96px }
 @media (max-width: 900px) { .sum-grid { grid-template-columns: minmax(0, 1fr) } .summary-sheet { padding: 20px } }
-/* margin 0 + padding บนแผ่นใบสรุป: ขอบกระดาษไม่ถูกทาสีโดย Chrome จึงเป็นสีดำถ้าใช้ @page margin */
-@page { size: A4; margin: 0 }
+/* ขอบกระดาษ 0 เฉพาะใบสรุป (named page) · หน้าอื่นใช้ขอบปกติของเบราว์เซอร์
+   margin ของ @page ไม่ถูกทาสีใน PDF (เห็นเป็นสีดำ) จึงใช้ margin 0 + padding บนแผ่นใบสรุป */
+@page summary { size: A4; margin: 0 }
+.summary-sheet { page: summary }
 @media print {
   html.summary-print, html.summary-print body { background: #fff !important; color: #111 }
   body:has(.summary-sheet) .nav, body:has(.summary-sheet) footer, body:has(.summary-sheet) .float, .no-print { display: none !important }
