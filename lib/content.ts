@@ -186,3 +186,14 @@ export const NEWS_POLICY_READY = false;
 export const AGENCY_BUDGET_RANGES: { value: string; th: string; en: string }[] = [];
 /** ที่มาของฟอร์ม (ฝั่งเซิร์ฟเวอร์รับเฉพาะรายการนี้) */
 export const CALLBACK_SOURCES: string[] = ["home", "contact", ...PACKAGE_PAGES.map((p) => `package-${p.slug}`)];
+
+// ---- ตารางเทียบ + ผู้ช่วยหาคำตอบ (K-BTS-REF.3) ----
+/** จำนวนวันดูแลหลังส่งมอบ (ตัวเลขจากข้อมูลแพ็กเกจ v2) · null = ไม่มีตัวเลข → แสดงขีด */
+export const PACKAGE_CARE_DAYS: Record<PackageSlug, number | null> = {
+  "build-day": 30,
+  "ceo-class": 60,
+  seminar: 30,
+  agency: null,
+  protocol: null,
+  "web-ai": null,
+};

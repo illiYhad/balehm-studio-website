@@ -288,3 +288,32 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .topics li::before { content: "✓"; color: var(--accent-400); font-weight: 700; margin-right: var(--space-2) }
 .detail .callback { margin-top: var(--space-2) }
 @media (max-width: 900px) { .contact-page { grid-template-columns: minmax(0, 1fr) } }
+
+/* ตารางเทียบแพ็กเกจ + ช่วยหาคำตอบ (K-BTS-REF.3) */
+.compare { margin-top: var(--space-12) }
+.compare h2 { margin: 0 0 var(--space-2) }
+.compare-hint { display: none; margin: 0 0 var(--space-3); font-size: 14px }
+.compare-scroll { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-inner) }
+.compare-scroll:focus-visible { outline: 2px solid var(--accent-500); outline-offset: 2px }
+.compare table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary) }
+.compare thead th { color: var(--text-primary); font-size: 13px; white-space: nowrap }
+.compare tbody th a { color: var(--text-primary); font-weight: 600 }
+.compare td b { color: var(--text-primary); font-variant-numeric: tabular-nums }
+.compare tr:last-child > * { border-bottom: 0 }
+.helper { margin-top: var(--space-8) }
+.helper-panel { margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4) }
+.helper-panel h2 { font-size: 22px; margin: 0 }
+.helper-label { margin: 0; font-size: 14px; color: var(--text-secondary) }
+.helper-topics { display: flex; flex-wrap: wrap; gap: var(--space-2) }
+.helper-topics .chip { cursor: pointer; font: inherit }
+.helper-form { display: flex; flex-direction: column; gap: var(--space-1) }
+.helper-form label { font-size: 14px; color: var(--text-secondary) }
+.helper-row { display: flex; gap: var(--space-3) }
+.helper-row input { flex: 1; min-width: 0; height: 48px; border-radius: var(--radius-inner); border: 1px solid var(--border-subtle); background: var(--bg-card-800); color: var(--text-primary); padding: 0 var(--space-4); font: inherit }
+.helper-result { display: flex; flex-direction: column; gap: var(--space-3) }
+.helper-result dl { margin: 0; display: flex; flex-direction: column; gap: var(--space-2) }
+.helper-result dt { font-size: 13px; color: var(--text-secondary) }
+.helper-result dd { margin: 0; color: var(--text-primary) }
+@media (max-width: 900px) { .compare-hint { display: block } .helper-row { flex-direction: column } }
+.helper-result a:not(.btn) { color: var(--accent-400); text-decoration: underline; text-underline-offset: 3px }

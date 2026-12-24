@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AnswerHelper } from "@/components/AnswerHelper";
+import { CompareTable } from "@/components/CompareTable";
 import QuoteCalculator from "@/components/QuoteCalculator";
-import { BUNDLE_GROUPS, PACKAGE_PAGES, priceText } from "@/lib/content";
+import { BUNDLE_GROUPS, PACKAGE_CARE_DAYS, PACKAGE_PAGES, priceText } from "@/lib/content";
+import { buildHelperEntries } from "@/lib/helper";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -42,6 +45,19 @@ export default async function PackagesPage({ params }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = getDict(lang).bundles;
+  const entries = buildHelperEntries({
+    slugs: PACKAGE_PAGES,
+    groups: BUNDLE_GROUPS,
+    priceText,
+    unitText: (i) => t.unit[i.unit],
+    itemName: (i) => t.items[i.id],
+    pages: t.detail.pages,
+    durations: t.compare.duration,
+    careDays: PACKAGE_CARE_DAYS,
+    careTemplate: t.compare.careDays,
+    keywords: t.helper.keywords,
+    hrefOf: (slug) => localePath(lang, `/packages/${slug}`),
+  });
   return (
     <>
       <div className="page-head">
@@ -92,6 +108,8 @@ export default async function PackagesPage({ params }: Props) {
               );
             })}
           </div>
+          <CompareTable lang={lang} t={t} />
+          <AnswerHelper t={t.helper} entries={entries} intents={t.helper.intents} />
           <p className="muted all-extra">{t.allExtra}</p>
           <QuoteCalculator lang={lang} t={t} />
         </div>
