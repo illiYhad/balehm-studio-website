@@ -337,6 +337,7 @@ export const en: Dict = {
     budget: "Budget range",
     budgetNone: "Not sure yet",
     consent: "I agree that the team may contact me using the details above.",
+    privacyLink: "Read the privacy policy",
     news: "I would like to receive news and offers from the team (optional).",
     honeypot: "Website",
     lineFallback: "Message us on LINE",

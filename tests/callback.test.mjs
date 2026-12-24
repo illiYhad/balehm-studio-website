@@ -33,14 +33,30 @@ test("every package page has an allowed source and topic", () => {
   for (const k of CONTACT_TOPICS) assert.ok(th.callback.topicLabels[k] && en.callback.topicLabels[k], k);
 });
 
-test("news consent is ignored while the policy is not ready, and the message stays within 2000", () => {
-  assert.equal(NEWS_POLICY_READY, false);
-  const r = validateCallback(fd({ ...ok, news: "on", message: "x".repeat(1700) }), m);
+test("news consent is ignored when the policy is not ready, and the message stays within 2000", () => {
+  const r = validate(fd({ ...ok, news: "on", message: "x".repeat(1700) }), m, { ...allow, newsReady: false });
   assert.equal(r.ok, true);
   assert.equal(r.value.newsConsent, false);
   const msg = callbackMessage(r.value);
   assert.ok(msg.length <= 2000, String(msg.length));
   assert.match(msg, /source=contact; topic=web; callback_time=morning; budget=-; news_consent=no/);
+});
+
+test("news box is on now that /privacy has the policy: not ticked sends and records no, ticked records yes", () => {
+  assert.equal(NEWS_POLICY_READY, true);
+  const off = validateCallback(fd(ok), m);
+  assert.equal(off.ok, true);
+  assert.equal(off.value.newsConsent, false);
+  assert.match(callbackMessage(off.value), /news_consent=no/);
+  const on = validateCallback(fd({ ...ok, news: "on" }), m);
+  assert.equal(on.ok, true);
+  assert.equal(on.value.newsConsent, true);
+  assert.match(callbackMessage(on.value), /news_consent=yes/);
+});
+
+test("consent text links to the privacy page in both languages", () => {
+  assert.equal(th.callback.privacyLink, "อ่านนโยบายความเป็นส่วนตัว");
+  assert.equal(en.callback.privacyLink, "Read the privacy policy");
 });
 
 test("empty optional data stays hidden (reply time, budget ranges)", () => {
