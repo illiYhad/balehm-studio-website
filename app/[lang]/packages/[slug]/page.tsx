@@ -49,6 +49,7 @@ export default async function PackageDetailPage({ params }: Props) {
   const page = d.pages[slug];
   const group = BUNDLE_GROUPS.find((g) => g.group === meta.group);
   if (!group) notFound();
+  const groupText = t.groups[group.group as keyof typeof t.groups];
   const extra = PACKAGE_EXTRA[meta.slug];
   const shown = visibleExtras(extra);
 
@@ -95,6 +96,7 @@ export default async function PackageDetailPage({ params }: Props) {
               {d.back}
             </Link>
             <h1>{page.title}</h1>
+            {"badge" in groupText && <span className="status status-prototype">{groupText.badge}</span>}
             <p className="muted">{page.lead}</p>
           </div>
         </div>
