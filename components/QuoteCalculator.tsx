@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { BUNDLE_GROUPS, MAX_SEATS, priceText, quoteTotal, type Total } from "@/lib/content";
+import { BUNDLE_GROUPS, MAX_SEATS, SUMMARY_STORAGE_KEY, priceText, quoteTotal, type Total } from "@/lib/content";
 import { localePath, type Dict, type Lang } from "@/lib/i18n";
 
-export default function QuoteCalculator({ lang, t }: { lang: Lang; t: Dict["bundles"] }) {
+export default function QuoteCalculator({ lang, t, openLabel }: { lang: Lang; t: Dict["bundles"]; openLabel: string }) {
   const [ids, setIds] = useState<string[]>([]);
   const [seats, setSeats] = useState(1);
   const total = quoteTotal(ids, seats);
@@ -65,6 +65,17 @@ export default function QuoteCalculator({ lang, t }: { lang: Lang; t: Dict["bund
         )}
         <p className="muted">{t.note}</p>
       </div>
+      {ids.length > 0 && (
+        <Link
+          className="btn btn-ghost"
+          href={localePath(lang, "/summary")}
+          prefetch={false}
+          // เก็บรายการไว้ในเครื่อง (sessionStorage) ไม่ใส่ใน URL
+          onClick={() => sessionStorage.setItem(SUMMARY_STORAGE_KEY, JSON.stringify({ ids, seats: total.seats }))}
+        >
+          {openLabel}
+        </Link>
+      )}
       {ids.length > 0 && (
         <Link className="btn btn-primary" href={localePath(lang, `/?quote=${ids.join(",")}&seats=${total.seats}#contact`)}>
           {t.calc.fill}

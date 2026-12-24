@@ -111,7 +111,7 @@ export default async function PackagesPage({ params }: Props) {
           <CompareTable lang={lang} t={t} />
           <AnswerHelper t={t.helper} entries={entries} intents={t.helper.intents} />
           <p className="muted all-extra">{t.allExtra}</p>
-          <QuoteCalculator lang={lang} t={t} />
+          <QuoteCalculator lang={lang} t={t} openLabel={getDict(lang).summary.open} />
         </div>
       </div>
     </>

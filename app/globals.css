@@ -317,3 +317,32 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .helper-result dd { margin: 0; color: var(--text-primary) }
 @media (max-width: 900px) { .compare-hint { display: block } .helper-row { flex-direction: column } }
 .helper-result a:not(.btn) { color: var(--accent-400); text-decoration: underline; text-underline-offset: 3px }
+
+/* ใบสรุปราคาที่พิมพ์ได้ /summary (K-BTS-REF.4) */
+.sum-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-6) }
+.sum-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-8); align-items: start }
+.summary-sheet { background: #fff; color: #111; border-radius: var(--radius-inner); padding: var(--space-8); font-size: 15px; line-height: 1.5 }
+.summary-sheet h1 { font-size: 26px; margin: 0; color: #111 }
+.summary-sheet h2 { font-size: 17px; margin: var(--space-6) 0 var(--space-2); color: #111 }
+.summary-sheet p { margin: var(--space-1) 0; color: #333 }
+.summary-sheet .sum-flag { font-weight: 700; color: #b3121a }
+.summary-sheet .pre { white-space: pre-line }
+.summary-sheet table { width: 100%; border-collapse: collapse }
+.summary-sheet td { padding: 6px 0; border-bottom: 1px solid #ddd; vertical-align: top; color: #222 }
+.summary-sheet td.num { text-align: right; white-space: nowrap; padding-left: var(--space-4); font-variant-numeric: tabular-nums }
+.summary-sheet tr.strong td { font-weight: 700; color: #000 }
+.sum-notes { margin: var(--space-6) 0 0; padding-left: 20px; color: #333; font-size: 14px }
+.sum-billing { display: flex; flex-direction: column; gap: var(--space-4) }
+.sum-billing h2 { font-size: 18px; margin: 0 }
+.sum-billing textarea { height: 96px }
+@media (max-width: 900px) { .sum-grid { grid-template-columns: minmax(0, 1fr) } .summary-sheet { padding: 20px } }
+@page { size: A4; margin: 14mm }
+@media print {
+  body:has(.summary-sheet) { background: #fff }
+  body:has(.summary-sheet) .nav, body:has(.summary-sheet) footer, body:has(.summary-sheet) .float, .no-print { display: none !important }
+  body:has(.summary-sheet) .page-body { padding: 0 }
+  body:has(.summary-sheet) .wrap { max-width: none; padding: 0 }
+  .sum-grid { display: block }
+  .summary-sheet { border-radius: 0; padding: 0; font-size: 12pt }
+  .summary-sheet table, .summary-sheet .sum-block { break-inside: avoid }
+}
