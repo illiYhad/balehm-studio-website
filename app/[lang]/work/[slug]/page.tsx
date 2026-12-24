@@ -1,9 +1,12 @@
+import { JsonLd } from "@/components/JsonLd";
+import { crumbs } from "@/lib/jsonld-data";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PORTFOLIO, WORK_DETAILS } from "@/lib/content";
-import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
+import { getDict, isLang, localePath } from "@/lib/i18n";
+import { pageMeta } from "@/lib/meta";
 import { hasText, localImage, safeHttps, visibleFields, workDetails, type WorkDetail } from "@/lib/work";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -38,7 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = (await loadDetails())[slug];
   if (!isLang(lang) || !d) return {};
   const r = resolve(lang, slug, d, getDict(lang).work);
-  return { title: r.name, description: r.summary || undefined, alternates: alternatesFor(lang, `/work/${slug}`) };
+  const t = getDict(lang);
+  return pageMeta({ lang, path: `/work/${slug}`, title: r.name, description: r.summary || d.problem?.[lang] || r.name, ogLocale: t.meta.ogLocale });
 }
 
 export default async function WorkDetailPage({ params }: Props) {
@@ -52,6 +56,7 @@ export default async function WorkDetailPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={crumbs(lang, [{ name: t.metaTitle, path: "/work" }, { name: r.name, path: `/work/${slug}` }])} />
       <div className="page-head">
         <div className="wrap">
           <div className="section-head">

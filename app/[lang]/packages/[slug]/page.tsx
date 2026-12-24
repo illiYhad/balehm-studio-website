@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { crumbs, packageServiceLd } from "@/lib/jsonld-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -94,6 +96,8 @@ export default async function PackageDetailPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={packageServiceLd(lang, t, slug)} />
+      <JsonLd data={crumbs(lang, [{ name: t.metaTitle, path: "/packages" }, { name: page.title, path: `/packages/${slug}` }])} />
       <div className="page-head">
         <div className="wrap">
           <div className="section-head">

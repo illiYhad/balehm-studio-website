@@ -90,3 +90,27 @@ test("production build has no sample page, no sample text and no sample in the s
   }
   for (const f of ["th/work/sample.html", "en/work/sample.html"]) assert.equal(existsSync(join(root, "server/app", f)), false, f);
 });
+
+test("work text needs BOTH languages (K-BTS-SEO.1-S1): one language hides the field in both", () => {
+  const th1 = { th: "ไทยอย่างเดียว", en: "" };
+  const en1 = { th: "", en: "English only" };
+  const blank = { th: " ", en: "\t" };
+  const both = { th: "ครบ", en: "Complete" };
+  assert.equal(hasText(th1), false);
+  assert.equal(hasText(en1), false);
+  assert.equal(hasText(blank), false);
+  assert.equal(hasText(both), true);
+  assert.deepEqual(visibleFields({ slug: "x", problem: th1, note: en1 }), []);
+  assert.deepEqual(visibleFields({ slug: "x", did: [th1, en1], result: [blank] }), []);
+  assert.deepEqual(visibleFields({ slug: "x", did: [th1, both] }), ["did"]);
+  assert.deepEqual(visibleFields({ slug: "x", problem: both }), ["problem"]);
+});
+
+test("a work whose every field has one language only gets no detail page", () => {
+  const onlyTh = { slug: "a", problem: { th: "ก", en: "" }, did: [{ th: "ข", en: "" }], result: [{ th: "ค", en: "" }], note: { th: "ง", en: "" } };
+  const onlyEn = { slug: "b", problem: { th: "", en: "a" }, did: [{ th: "", en: "b" }] };
+  assert.deepEqual(workDetails({ a: onlyTh, b: onlyEn }, null), {});
+  const mixed = { slug: "c", problem: { th: "ก", en: "" }, result: [{ th: "ผล", en: "Result" }] };
+  assert.deepEqual(Object.keys(workDetails({ c: mixed }, null)), ["c"]);
+  assert.deepEqual(visibleFields(mixed), ["result"]);
+});

@@ -456,5 +456,5 @@ export const en: Dict = {
   },
   footer: { contact: "Contact", privacy: "Privacy policy", terms: "Terms of use" },
   float: { phone: "Call" },
-  legal: { notice: "This translation is for convenience. The Thai version prevails.", pending: "Content coming soon from the site owner." },
+  legal: { notice: "This translation is for convenience. The Thai version prevails.", pending: "Content coming soon from the site owner.", privacyDesc: "Privacy policy of the Balehm Tech Studio website", termsDesc: "Terms of use of the Balehm Tech Studio website" },
 };

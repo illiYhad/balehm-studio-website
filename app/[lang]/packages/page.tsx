@@ -7,6 +7,8 @@ import { CompareTable } from "@/components/CompareTable";
 import QuoteCalculator from "@/components/QuoteCalculator";
 import { BUNDLE_GROUPS, PACKAGE_CARE_DAYS, PACKAGE_PAGES, priceText } from "@/lib/content";
 import { buildHelperEntries } from "@/lib/helper";
+import { JsonLd } from "@/components/JsonLd";
+import { crumbs, packagesGraphLd } from "@/lib/jsonld-data";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -60,6 +62,8 @@ export default async function PackagesPage({ params }: Props) {
   });
   return (
     <>
+      <JsonLd data={packagesGraphLd(lang, t)} />
+      <JsonLd data={crumbs(lang, [{ name: t.metaTitle, path: "/packages" }])} />
       <div className="page-head">
         <div className="wrap">
           <div className="section-head">

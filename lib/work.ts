@@ -22,7 +22,8 @@ export type WorkDetail = {
 };
 export type DetailField = "problem" | "did" | "result" | "gallery" | "link" | "code" | "note";
 
-export const hasText = (l?: L): l is L => !!l && (l.th.trim() !== "" || l.en.trim() !== "");
+/** ข้อความผลงานขึ้นเว็บได้ต่อเมื่อมีครบทั้งไทยและอังกฤษ (ภาษาเดียว = ซ่อนทั้งสองภาษา) */
+export const hasText = (l?: L): l is L => !!l && l.th.trim() !== "" && l.en.trim() !== "";
 export const safeHttps = (u?: string) => !!u && /^https:\/\/[^\s]+$/i.test(u.trim());
 export const localImage = (p?: string) => !!p && /^\/[^\s/][^\s]*$/.test(p) && !p.includes("..");
 

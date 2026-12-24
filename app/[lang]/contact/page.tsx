@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { crumbs } from "@/lib/jsonld-data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CallbackForm } from "@/components/CallbackForm";
@@ -42,6 +44,7 @@ export default async function ContactPage({ params }: Props) {
   const reply = CONTACT_REPLY_TIME[lang];
   return (
     <>
+      <JsonLd data={crumbs(lang, [{ name: t.contactPage.metaTitle, path: "/contact" }])} />
       <div className="page-head">
         <div className="wrap">
           <div className="section-head">

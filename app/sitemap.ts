@@ -13,18 +13,16 @@ const PAGES: { path: string; changeFrequency: "weekly" | "monthly" | "yearly"; p
   { path: "/work", changeFrequency: "monthly", priority: 0.8 },
   // หน้ารายละเอียดผลงานจริงเท่านั้น (ตัวอย่างสำหรับตอนพัฒนาไม่อยู่ในนี้)
   ...Object.keys(workDetails(WORK_DETAILS, null)).map((slug) => ({ path: `/work/${slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
+  // /privacy และ /terms ใส่เข้า sitemap ได้เมื่อหน้าเป็นข้อความจริงและเอา noindex ออกแล้ว
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   // ทั้ง 2 ภาษา · hreflang ชี้หากัน · x-default = ไทย
   return PAGES.flatMap((p) => {
     const languages = { th: `${SITE_URL}${p.path}`, en: `${SITE_URL}${localePath("en", p.path)}`, "x-default": `${SITE_URL}${p.path}` };
     return (["th", "en"] as const).map((lang) => ({
       url: `${SITE_URL}${localePath(lang, p.path)}`,
-      lastModified: now,
+      // ไม่ใส่ lastModified: เวลา build ไม่ใช่วันที่แก้เนื้อหา · ใส่ได้เมื่อมีวันที่แก้เนื้อหาจริงต่อหน้า
       changeFrequency: p.changeFrequency,
       priority: lang === "th" ? p.priority : p.priority * 0.9,
       alternates: { languages },
