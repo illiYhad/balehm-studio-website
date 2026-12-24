@@ -367,7 +367,7 @@ export const th = {
     topicsTitle: "หัวข้อที่คุยได้",
     channels: "ช่องทางติดต่อ",
   },
-  footer: { privacy: "นโยบายความเป็นส่วนตัว", terms: "ข้อกำหนดการใช้งาน" },
+  footer: { contact: "ติดต่อ", privacy: "นโยบายความเป็นส่วนตัว", terms: "ข้อกำหนดการใช้งาน" },
   float: { phone: "โทร" },
   legal: { notice: "", pending: "รอข้อความจากเจ้าของเว็บ" },
   // หน้า 404 อยู่ใน lib/i18n/not-found.ts (client component อ่าน pathname เอง)

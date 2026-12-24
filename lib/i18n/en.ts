@@ -365,7 +365,7 @@ export const en: Dict = {
     topicsTitle: "What we can talk about",
     channels: "Ways to reach us",
   },
-  footer: { privacy: "Privacy policy", terms: "Terms of use" },
+  footer: { contact: "Contact", privacy: "Privacy policy", terms: "Terms of use" },
   float: { phone: "Call" },
   legal: { notice: "This translation is for convenience. The Thai version prevails.", pending: "Content coming soon from the site owner." },
 };

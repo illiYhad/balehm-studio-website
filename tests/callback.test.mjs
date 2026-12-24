@@ -56,3 +56,14 @@ test("TH and EN callback dictionaries have the same keys", () => {
   assert.equal(keys(th.callback.timeLabels), keys(en.callback.timeLabels));
   assert.equal(keys(th.contactPage), keys(en.contactPage));
 });
+
+test("footer links to /contact in both languages, before the privacy link", async () => {
+  const { readFileSync } = await import("node:fs");
+  assert.equal(th.footer.contact, "ติดต่อ");
+  assert.equal(en.footer.contact, "Contact");
+  const src = readFileSync(new URL("../components/Footer.tsx", import.meta.url), "utf8");
+  const c = src.indexOf('localePath(lang, "/contact")');
+  assert.ok(c > 0, "contact link missing");
+  assert.ok(c < src.indexOf('localePath(lang, "/privacy")'), "contact must come before privacy");
+  assert.ok(src.includes("{t.footer.contact}"));
+});
