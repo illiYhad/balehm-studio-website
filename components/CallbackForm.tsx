@@ -6,6 +6,7 @@ import { AGENCY_BUDGET_RANGES, CALLBACK_TIMES, CONTACT_TOPICS, NEWS_POLICY_READY
 import { localePath, type Dict, type Lang } from "@/lib/i18n";
 import type { InquiryState } from "@/lib/inquiry";
 import { LINE_URL, hasValue } from "@/lib/site-config";
+import { newRequestId } from "@/lib/webhook";
 
 /** ฟอร์มให้ทีมโทรกลับ · source = ที่มา (ต้องอยู่ใน CALLBACK_SOURCES) · topic = หัวข้อที่ล็อกไว้ล่วงหน้า (ไม่ใส่ = ให้เลือกเอง) · brief = ช่องเล่าโจทย์ (+ ช่วงงบถ้ามีค่าใน content.ts) */
 export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: Lang; t: Dict; source: string; topic?: string; brief?: boolean }) {
@@ -15,10 +16,19 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
   // ก่อน hydrate ฟอร์มส่งแบบ native ได้ (ข้อมูลส่วนตัวจะไปอยู่ใน URL) → ล็อกปุ่มส่งจนกว่า JS พร้อม + method="post" กันหลุดลง URL
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
-  const set = <K extends keyof typeof initial>(k: K, val: (typeof initial)[K]) => setV((o) => ({ ...o, [k]: val }));
+  // รหัสคำขอ 1 รหัสต่อการกรอก 1 ครั้ง: กดส่งซ้ำใช้รหัสเดิม (ชีตไม่เพิ่มแถว) · เปลี่ยนเมื่อแก้ข้อมูลหรือส่งสำเร็จ · สุ่มหลัง hydrate
+  const [requestId, setRequestId] = useState("");
+  useEffect(() => setRequestId(newRequestId()), []);
+  const set = <K extends keyof typeof initial>(k: K, val: (typeof initial)[K]) => {
+    setV((o) => ({ ...o, [k]: val }));
+    setRequestId(newRequestId());
+  };
   const [state, action, pending] = useActionState<InquiryState, FormData>(async (prev, fd) => {
     const r = await submitCallback(prev, fd);
-    if (r?.ok) setV(initial);
+    if (r?.ok) {
+      setV(initial);
+      setRequestId(newRequestId());
+    }
     return r;
   }, null);
   const c = t.callback;
@@ -38,6 +48,7 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
       <p className="muted">{c.lead}</p>
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="source" value={source} />
+      <input type="hidden" name="request_id" value={requestId} />
       <div className="field">
         <label htmlFor={`${id}-name`}>{c.name}</label>
         <input id={`${id}-name`} name="name" value={v.name} onChange={(e) => set("name", e.target.value)} placeholder={c.namePh} required maxLength={60} autoComplete="name" />

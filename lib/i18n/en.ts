@@ -367,6 +367,7 @@ export const en: Dict = {
     ok: "Thanks — we have your details and will get back to you within 24 hours.",
     fail: "Something went wrong. Please message us on LINE or try again.",
     closed: "The form is not open yet. Please message us on LINE.",
+    unsure: "We are not sure your message reached us. Please message us on LINE.",
     name: "Please enter your name (up to 60 characters).",
     contact: "Please enter a phone number or LINE ID so we can reach you.",
     business: "The business field is too long (up to 100 characters).",
@@ -401,6 +402,7 @@ export const en: Dict = {
     ok: "Got it. The team will call you back at the time you chose.",
     fail: "Could not send. Please message us on LINE or try again.",
     closed: "The form is not open yet. Please message us on LINE.",
+    unsure: "We are not sure your message reached us. Please message us on LINE.",
     errors: {
       name: "Please enter your name (60 characters at most)",
       contact: "Please enter a phone number or LINE for the call back",

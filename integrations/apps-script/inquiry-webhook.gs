@@ -2,15 +2,17 @@
  * K-BTS-SPLIT.1 · ฟอร์มขอใบเสนอราคา balehmstudio.com → Google Sheet
  * วางโค้ดนี้ใน Extensions › Apps Script ของชีต "BTS Inquiries" แล้ว Deploy เป็น Web app (ดู README.md ในโฟลเดอร์เดียวกัน)
  *
- * - เว็บส่ง POST JSON: { secret, name, contact, business, package, template_code, message, consent_at, ip_hash, source, topic, callback_time, news_consent }
+ * - เว็บส่ง POST JSON: { secret, name, contact, business, package, template_code, message, consent_at, ip_hash, source, topic, callback_time, news_consent, request_id }
  * - secret ต้องตรง Script Property INQUIRY_SECRET ไม่ตรง = ไม่บันทึก ตอบ { ok: false }
+ * - request_id (ไม่บังคับ · UUID): ภายในล็อก ถ้ามีแถวที่รหัสเดียวกันอยู่แล้วให้ตอบ { ok: true } โดยไม่เขียนแถวและไม่ส่งอีเมล · ไม่ส่งรหัสมา = ทำแบบเดิม
  * - บันทึก 1 แถวในแท็บ "inquiries" (สร้างหัวตารางให้ถ้ายังไม่มี) แล้วส่งอีเมลแจ้งเจ้าของสคริปต์
  * - อีเมลพัง (เช่นโควต้าเต็ม) ไม่ทำให้การบันทึกล้ม ยังตอบ { ok: true }
  * - ไฟล์นี้ไม่มีอีเมล / secret / URL จริง
  */
 var SHEET_NAME = "inquiries";
-// เพิ่มคอลัมน์ได้เฉพาะ "ต่อท้าย" (แถวเก่าไม่เลื่อน) · 4 ตัวท้ายมาจาก K-BTS-REF.2
-var COLUMNS = ["created_at", "name", "contact", "business", "package", "template_code", "message", "consent_at", "ip_hash", "source", "topic", "callback_time", "news_consent"];
+// เพิ่มคอลัมน์ได้เฉพาะ "ต่อท้าย" (แถวเก่าไม่เลื่อน) · 4 ตัวก่อนท้ายมาจาก K-BTS-REF.2 · request_id มาจาก K-BTS-FORM.1
+var REQUEST_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+var COLUMNS = ["created_at", "name", "contact", "business", "package", "template_code", "message", "consent_at", "ip_hash", "source", "topic", "callback_time", "news_consent", "request_id"];
 
 function doPost(e) {
   var body;
@@ -25,8 +27,12 @@ function doPost(e) {
     return reply_({ ok: false, error: "unauthorized" });
   }
 
+  // รหัสคำขอที่รูปแบบไม่ถูกต้อง = เหมือนไม่ส่งมา (ไม่กันซ้ำ)
+  var requestId = typeof body.request_id === "string" && REQUEST_ID.test(body.request_id) ? body.request_id.toLowerCase() : "";
   var row = COLUMNS.map(function (key) {
-    return key === "created_at" ? new Date().toISOString() : safeCell_(body[key]);
+    if (key === "created_at") return new Date().toISOString();
+    if (key === "request_id") return requestId;
+    return safeCell_(body[key]);
   });
 
   var lock = LockService.getScriptLock();
@@ -36,7 +42,10 @@ function doPost(e) {
     return reply_({ ok: false, error: "busy" });
   }
   try {
-    writeTextRow_(sheet_(), row);
+    var sh = sheet_();
+    // กดส่งซ้ำ: รหัสเดิมมีในชีตแล้ว = ตอบ ok ไม่เขียนแถว ไม่ส่งอีเมล (ตรวจและเขียนใน lock เดียวกัน)
+    if (requestId && hasRequestId_(sh, requestId)) return reply_({ ok: true, duplicate: true });
+    writeTextRow_(sh, row);
   } catch (err) {
     return reply_({ ok: false, error: "append_failed" });
   } finally {
@@ -69,6 +78,17 @@ function sheet_() {
     sh.getRange(1, have + 1, 1, COLUMNS.length - have).setValues([COLUMNS.slice(have)]);
   }
   return sh;
+}
+
+/** รหัสนี้มีในคอลัมน์ request_id แล้วหรือยัง · เรียกภายใน lock เท่านั้น */
+function hasRequestId_(sh, id) {
+  var last = sh.getLastRow();
+  if (last < 2) return false;
+  var values = sh.getRange(2, COLUMNS.indexOf("request_id") + 1, last - 1, 1).getValues();
+  for (var i = 0; i < values.length; i++) {
+    if (String(values[i][0]).toLowerCase() === id) return true;
+  }
+  return false;
 }
 
 /** เขียนแถวถัดไปเป็นข้อความล้วน ไม่ให้ชีตแปลงเบอร์โทรเป็นตัวเลข (เลข 0 นำหน้าหาย) · เรียกภายใน lock เท่านั้น */

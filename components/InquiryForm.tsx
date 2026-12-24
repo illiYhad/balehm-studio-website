@@ -1,15 +1,22 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitInquiry } from "@/app/actions";
 import { BUNDLE_GROUPS, ITEMS, PACKAGE_OPTIONS, PORTFOLIO, TEMPLATES, quoteTotal } from "@/lib/content";
-import type { Dict, Lang } from "@/lib/i18n";
+import { localePath, type Dict, type Lang } from "@/lib/i18n";
 import type { InquiryState } from "@/lib/inquiry";
 import { LINE_URL, hasValue } from "@/lib/site-config";
+import { newRequestId } from "@/lib/webhook";
 
 export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
   const [state, action, pending] = useActionState<InquiryState, FormData>(submitInquiry, null);
+  // รหัสคำขอ 1 รหัสต่อการกรอก 1 ครั้ง: กดส่งซ้ำใช้รหัสเดิม (ชีตไม่เพิ่มแถว) · เปลี่ยนเมื่อแก้ข้อมูลหรือส่งสำเร็จ · สุ่มหลัง hydrate เพื่อไม่ให้ HTML ฝั่งเซิร์ฟเวอร์ไม่ตรง
+  const [requestId, setRequestId] = useState("");
+  useEffect(() => setRequestId(newRequestId()), []);
+  useEffect(() => {
+    if (state?.ok) setRequestId(newRequestId());
+  }, [state]);
   // /templates → "เลือกแบบนี้" ส่ง ?template=T01 มา
   const params = useSearchParams();
   const templateParam = params.get("template");
@@ -31,9 +38,10 @@ export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
   const f = t.form;
 
   return (
-    <form className="form card" action={action}>
+    <form className="form card" action={action} onChange={() => setRequestId(newRequestId())}>
       {/* ภาษาของข้อความตอบกลับ · ไม่บันทึกลงตาราง */}
       <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="request_id" value={requestId} />
       <div className="field">
         <label htmlFor="f-name">{f.name}</label>
         <input id="f-name" name="name" placeholder={f.namePh} required maxLength={60} autoComplete="name" />
@@ -90,6 +98,12 @@ export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
       <button className="btn btn-primary" type="submit" disabled={pending} aria-describedby="f-result">
         {pending ? f.sending : f.submit}
       </button>
+      {/* แท็บใหม่: ข้อมูลที่กรอกในฟอร์มไม่หาย */}
+      <p className="form-policy">
+        <a href={localePath(lang, "/privacy")} target="_blank" rel="noopener" className="check-link">
+          {t.callback.privacyLink}
+        </a>
+      </p>
     </form>
   );
 }
