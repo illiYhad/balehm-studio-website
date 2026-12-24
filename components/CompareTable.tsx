@@ -31,8 +31,9 @@ export function CompareTable({ lang, t }: { lang: Lang; t: Dict["bundles"] }) {
                     <Link href={localePath(lang, `/packages/${p.slug}`)}>{page.title}</Link>
                   </th>
                   <td>
-                    {(g?.items ?? []).map((i) => (
+                    {(g?.items ?? []).map((i, _n, all) => (
                       <div key={i.id}>
+                        {all.length > 1 && <span className="compare-name">{t.items[i.id]}: </span>}
                         <b>{priceText(i)}</b> {t.unit[i.unit]}
                       </div>
                     ))}

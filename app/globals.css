@@ -309,11 +309,12 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .helper-topics .chip { cursor: pointer; font: inherit }
 .helper-form { display: flex; flex-direction: column; gap: var(--space-1) }
 .helper-form label { font-size: 14px; color: var(--text-secondary) }
+.compare-name { color: var(--text-secondary) }
 .helper-row { display: flex; gap: var(--space-3) }
 .helper-row input { flex: 1; min-width: 0; height: 48px; border-radius: var(--radius-inner); border: 1px solid var(--border-subtle); background: var(--bg-card-800); color: var(--text-primary); padding: 0 var(--space-4); font: inherit }
 .helper-result { display: flex; flex-direction: column; gap: var(--space-3) }
 .helper-result dl { margin: 0; display: flex; flex-direction: column; gap: var(--space-2) }
 .helper-result dt { font-size: 13px; color: var(--text-secondary) }
 .helper-result dd { margin: 0; color: var(--text-primary) }
-@media (max-width: 900px) { .compare-hint { display: block } .helper-row { flex-direction: column } }
+@media (max-width: 900px) { .compare-hint { display: block } .helper-row { flex-direction: column } .helper-row input { flex: none; height: 48px } }
 .helper-result a:not(.btn) { color: var(--accent-400); text-decoration: underline; text-underline-offset: 3px }

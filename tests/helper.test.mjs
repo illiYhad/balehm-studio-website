@@ -71,3 +71,16 @@ test("compare table has a duration entry per slug and no placeholder words", () 
   for (const p of PACKAGE_PAGES) assert.ok(p.slug in th.bundles.compare.duration && p.slug in en.bundles.compare.duration);
   assert.ok(!/TBD|เร็ว ๆ นี้|coming soon/i.test(JSON.stringify([th.bundles.compare, en.bundles.compare, th.bundles.helper, en.bundles.helper])));
 });
+
+test("every price line of a multi-price package in the compare table has an item name (TH + EN)", () => {
+  const src = readFileSync(new URL("../components/CompareTable.tsx", import.meta.url), "utf8");
+  assert.match(src, /all\.length > 1 && .*t\.items\[i\.id\]/);
+  let multi = 0;
+  for (const p of PACKAGE_PAGES) {
+    const g = BUNDLE_GROUPS.find((x) => x.group === p.group);
+    if (!g || g.items.length < 2) continue;
+    multi++;
+    for (const i of g.items) for (const d of [th, en]) assert.ok(d.bundles.items[i.id] && d.bundles.items[i.id].length > 1, `${p.slug}/${i.id}`);
+  }
+  assert.ok(multi >= 1);
+});
