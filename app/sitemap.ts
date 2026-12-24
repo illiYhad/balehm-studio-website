@@ -13,7 +13,8 @@ const PAGES: { path: string; changeFrequency: "weekly" | "monthly" | "yearly"; p
   { path: "/work", changeFrequency: "monthly", priority: 0.8 },
   // หน้ารายละเอียดผลงานจริงเท่านั้น (ตัวอย่างสำหรับตอนพัฒนาไม่อยู่ในนี้)
   ...Object.keys(workDetails(WORK_DETAILS, null)).map((slug) => ({ path: `/work/${slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
-  // /privacy และ /terms ใส่เข้า sitemap ได้เมื่อหน้าเป็นข้อความจริงและเอา noindex ออกแล้ว
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+  // /terms ใส่เข้า sitemap ได้เมื่อหน้าเป็นข้อความจริงและเอา noindex ออกแล้ว
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
