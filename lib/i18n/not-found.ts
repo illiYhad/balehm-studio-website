@@ -2,14 +2,14 @@
 export const NOT_FOUND = {
   th: {
     title: "ไม่พบหน้าที่คุณต้องการ",
-    lead: "ลิงก์อาจเปลี่ยนหรือถูกลบไปแล้ว ลองกลับหน้าแรก หรือดูผลงานและเทมเพลตของเรา",
+    lead: "ลิงก์อาจเปลี่ยนหรือถูกลบไปแล้ว ลองกลับหน้าแรก หรือดูแพ็กเกจของเรา",
     home: "กลับหน้าแรก",
-    templates: "ดูเทมเพลต",
+    packages: "ดูแพ็กเกจ",
   },
   en: {
     title: "Page not found",
-    lead: "The link may have changed or been removed. Head back to the home page, or browse our work and templates.",
+    lead: "The link may have changed or been removed. Head back to the home page, or see our packages.",
     home: "Back to home",
-    templates: "See templates",
+    packages: "See packages",
   },
 } as const;
