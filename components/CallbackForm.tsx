@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useEffect, useState } from "react";
 import { submitCallback } from "@/app/actions";
 import { AGENCY_BUDGET_RANGES, CALLBACK_TIMES, CONTACT_TOPICS, NEWS_POLICY_READY } from "@/lib/content";
-import type { Dict, Lang } from "@/lib/i18n";
+import { localePath, type Dict, type Lang } from "@/lib/i18n";
 import type { InquiryState } from "@/lib/inquiry";
 import { LINE_URL, hasValue } from "@/lib/site-config";
 
@@ -94,7 +94,13 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
       )}
       <label className="check">
         <input type="checkbox" name="consent" checked={v.consent} onChange={(e) => set("consent", e.target.checked)} required />
-        <span>{c.consent}</span>
+        <span>
+          {c.consent}{" "}
+          {/* แท็บใหม่: ข้อมูลที่กรอกในฟอร์มไม่หาย */}
+          <a href={localePath(lang, "/privacy")} target="_blank" rel="noopener" className="check-link">
+            {c.privacyLink}
+          </a>
+        </span>
       </label>
       {NEWS_POLICY_READY && (
         <label className="check">
