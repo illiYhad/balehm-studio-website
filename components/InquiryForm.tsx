@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitInquiry } from "@/app/actions";
 import { BUNDLE_GROUPS, ITEMS, PACKAGE_OPTIONS, PORTFOLIO, TEMPLATES, quoteTotal } from "@/lib/content";
@@ -14,8 +14,16 @@ export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
   // รหัสคำขอ 1 รหัสต่อการกรอก 1 ครั้ง: กดส่งซ้ำใช้รหัสเดิม (ชีตไม่เพิ่มแถว) · เปลี่ยนเมื่อแก้ข้อมูลหรือส่งสำเร็จ · สุ่มหลัง hydrate เพื่อไม่ให้ HTML ฝั่งเซิร์ฟเวอร์ไม่ตรง
   const [requestId, setRequestId] = useState("");
   useEffect(() => setRequestId(newRequestId()), []);
+  // ช่องเป็นแบบไม่คุมค่า (เบราว์เซอร์เติมให้ก่อนเว็บพร้อมได้) และไม่ใช้ action บนฟอร์ม: React 19 ล้างฟอร์มทุกครั้งที่ action จบ แม้ผลไม่สำเร็จ
+  // ส่งด้วย onSubmit แทน ค่าที่กรอกจึงอยู่ครบ · ล้างเองเฉพาะตอนส่งสำเร็จ · ก่อน hydrate ล็อกปุ่มส่ง (กันส่งแบบ native ที่ข้อมูลหลุดลง URL)
+  const formRef = useRef<HTMLFormElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   useEffect(() => {
-    if (state?.ok) setRequestId(newRequestId());
+    if (state?.ok) {
+      formRef.current?.reset();
+      setRequestId(newRequestId());
+    }
   }, [state]);
   // /templates → "เลือกแบบนี้" ส่ง ?template=T01 มา
   const params = useSearchParams();
@@ -38,7 +46,17 @@ export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
   const f = t.form;
 
   return (
-    <form className="form card" action={action} onChange={() => setRequestId(newRequestId())}>
+    <form
+      ref={formRef}
+      className="form card"
+      method="post"
+      onChange={() => setRequestId(newRequestId())}
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        startTransition(() => action(fd));
+      }}
+    >
       {/* ภาษาของข้อความตอบกลับ · ไม่บันทึกลงตาราง */}
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="request_id" value={requestId} />
@@ -95,7 +113,7 @@ export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
           </>
         )}
       </div>
-      <button className="btn btn-primary" type="submit" disabled={pending} aria-describedby="f-result">
+      <button className="btn btn-primary" type="submit" disabled={pending || !ready} aria-describedby="f-result">
         {pending ? f.sending : f.submit}
       </button>
       {/* แท็บใหม่: ข้อมูลที่กรอกในฟอร์มไม่หาย */}

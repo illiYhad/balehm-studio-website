@@ -194,3 +194,15 @@ test("timeout = unsure (not fail); clear errors = fail", async () => {
   }
   assert.equal(await postInquiry("http://127.0.0.1:9/none", { a: 1 }, 2000), "fail"); // ต่อไม่ติด
 });
+
+// ---- K-BTS-FORM.1b: ส่งไม่สำเร็จแล้วค่าที่กรอกต้องไม่หาย ----
+test("quote form is not driven by form action (React would clear every field after a failed send)", () => {
+  const src = read("components/InquiryForm.tsx");
+  assert.doesNotMatch(src, /<form[^>]*\baction=\{/);
+  assert.match(src, /onSubmit=\{\(e\) => \{\s*e\.preventDefault\(\);/);
+  assert.match(src, /startTransition\(\(\) => action\(fd\)\)/);
+  // ล้างเฉพาะเมื่อส่งสำเร็จ
+  assert.match(src, /if \(state\?\.ok\) \{\s*formRef\.current\?\.reset\(\);/);
+  // ช่องยังเป็นแบบไม่คุมค่า (ค่าที่เบราว์เซอร์เติมให้ก่อนเว็บพร้อมไม่ถูกล้าง)
+  assert.doesNotMatch(src, /<input[^>]*name="(name|contact|business)"[^>]*\bvalue=/);
+});
