@@ -205,6 +205,8 @@ footer .links a:hover { color: var(--text-primary) }
 /* floating */
 .float { position: fixed; right: var(--space-6); bottom: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); z-index: 10 }
 .float .btn { height: 56px; width: 56px; padding: 0; border-radius: 50%; font-weight: 700 }
+.float-links { display: flex; flex-direction: column; gap: var(--space-3) }
+.float-toggle { display: none; align-items: center; justify-content: center }
 
 /* หน้าย่อย */
 .page-head { padding: var(--space-16) 0 var(--space-12); background: var(--bg-surface-900) }
@@ -273,6 +275,15 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
   .menu-bar ul { padding-left: var(--space-4); padding-right: var(--space-4) }
   .nav .wrap { gap: var(--space-3) }
   .float { right: var(--space-4); bottom: var(--space-4) }
+}
+/* มือถือ: ปุ่มเดียว ซ่อนในจอแรกและเมื่อไม่มี JavaScript (visibility: hidden = โฟกัสไม่ได้) · กดแล้วแยกเป็น LINE กับโทร */
+@media (max-width: 900px) {
+  .float { align-items: flex-end; visibility: hidden; opacity: 0; pointer-events: none }
+  .float[data-ready][data-shown] { visibility: visible; opacity: 1; pointer-events: auto }
+  .float-toggle { display: inline-flex }
+  .float-links { display: none }
+  .float[data-open] .float-links { display: flex }
+  footer { padding-bottom: calc(var(--space-12) + 56px + var(--space-4) * 2) }
 }
 /* a11y.2 · จุดกดอย่างน้อย 44px: ขยายกรอบด้วย padding แล้วใช้ margin ติดลบชดเชย → ตำแหน่งและหน้าตาเดิมไม่ขยับ */
 .brand { min-height: 44px }

@@ -462,7 +462,7 @@ export const th = {
     unit: { once: "บาท", month: "บาท/เดือน", person: "บาท/คน" } as Record<string, string>,
   },
   footer: { contact: "ติดต่อ", privacy: "นโยบายความเป็นส่วนตัว", terms: "ข้อกำหนดการใช้งาน" },
-  float: { phone: "โทร" },
+  float: { phone: "โทร", open: "เปิดปุ่มติดต่อ (LINE และโทร)", close: "ปิดปุ่มติดต่อ" },
   legal: { notice: "", pending: "รอข้อความจากเจ้าของเว็บ", privacyDesc: "นโยบายความเป็นส่วนตัวของเว็บไซต์ Balehm Tech Studio", termsDesc: "ข้อกำหนดการใช้งานเว็บไซต์ Balehm Tech Studio" },
   // หน้า 404 อยู่ใน lib/i18n/not-found.ts (client component อ่าน pathname เอง)
 };
