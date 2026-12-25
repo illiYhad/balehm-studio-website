@@ -112,17 +112,20 @@ export function CallbackForm({ lang, t, source, topic, brief = false }: { lang: 
         <label htmlFor={`${id}-website`}>{c.honeypot}</label>
         <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      {state && (
-        <div className={`notice ${state.ok ? "ok" : "warn"}`} role="status">
-          <span>{state.message}</span>
-          {state.fallback && hasValue(LINE_URL) && (
-            <a className="btn btn-primary" href={LINE_URL} target="_blank" rel="noopener">
-              {c.lineFallback}
-            </a>
-          )}
-        </div>
-      )}
-      <button className="btn btn-primary" type="submit" disabled={pending || !ready}>
+      {/* กล่องประกาศผลอยู่ใน DOM ตลอด (aria-live) เพื่อให้โปรแกรมอ่านจอประกาศเมื่อข้อความเข้ามา */}
+      <div id={`${id}-result`} role="status" aria-live="polite" className={state ? `notice ${state.ok ? "ok" : "warn"}` : undefined}>
+        {state && (
+          <>
+            <span>{state.message}</span>
+            {state.fallback && hasValue(LINE_URL) && (
+              <a className="btn btn-primary" href={LINE_URL} target="_blank" rel="noopener">
+                {c.lineFallback}
+              </a>
+            )}
+          </>
+        )}
+      </div>
+      <button className="btn btn-primary" type="submit" disabled={pending || !ready} aria-describedby={`${id}-result`}>
         {pending ? c.sending : c.submit}
       </button>
     </form>

@@ -86,8 +86,13 @@ export default async function RootLayout({
             ],
           }}
         />
+        <a className="skip-link" href="#main">
+          {t.nav.skip}
+        </a>
         <Nav lang={lang} t={t} />
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer lang={lang} t={t} />
         <FloatButtons t={t} />
       </body>

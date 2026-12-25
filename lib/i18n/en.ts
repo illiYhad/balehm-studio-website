@@ -11,6 +11,7 @@ export const en: Dict = {
   },
   nav: {
     aria: "Main menu",
+    skip: "Skip to content",
     menu: { packages: "Packages", services: "Services", pricing: "Pricing", work: "Work", templates: "Templates", faq: "FAQ" },
     cta: "Get a quote",
     langAria: "Change language",
