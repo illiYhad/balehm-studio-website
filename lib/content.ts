@@ -1,5 +1,8 @@
 // ข้อมูลที่ใช้ร่วมทุกภาษา: ตัวเลข ราคา รหัส URL รูป ไอคอน · ข้อความอยู่ใน lib/i18n/{th,en}.ts (ลำดับต้องตรงกัน)
 
+import type { AreaInfo, PaymentInfo, SeminarRound } from "./blocks";
+import type { WorkDetail } from "./work";
+
 export const SERVICES = [{ icon: "Building2" }, { icon: "House" }, { icon: "Trophy" }, { icon: "LayoutDashboard" }];
 
 export const PACKAGES = [
@@ -14,17 +17,23 @@ export type PackageKey = (typeof PACKAGES)[number]["key"];
 export const PACKAGE_OPTIONS = ["Starter 11,250", "Business 26,250", "System 45,000+", "ยังไม่แน่ใจ"] as const;
 
 /** status "closed" = ลิงก์เปิดไม่ได้แล้ว จึงไม่ทำเป็นลิงก์ */
-export type WorkStatus = "live" | "demo" | "prototype" | "closed";
+export type WorkStatus = "live" | "demo" | "prototype" | "closed" | "internal" | "legacy";
+/** ไม่มีลิงก์ออก: ปิดเว็บแล้ว / ใช้ภายใน */
+export const NO_LINK_STATUS: WorkStatus[] = ["closed", "internal"];
 export type WorkType = "property" | "event" | "business" | "platform";
 
-export const PORTFOLIO: { img: string; url: string; type: WorkType; status: WorkStatus }[] = [
-  { img: "/pf/aiko.jpg", url: "https://www.muuhouserealestase465.com", type: "property", status: "live" },
-  { img: "/pf/pattaya.jpg", url: "https://pattaya.balehmstudio.com", type: "event", status: "closed" },
-  { img: "/pf/praksa.jpg", url: "https://praksa-esports-2026.vercel.app", type: "event", status: "closed" },
-  { img: "/pf/boonsai.jpg", url: "https://boonsai-apartment.vercel.app", type: "business", status: "live" },
-  { img: "/pf/luminary.jpg", url: "https://luminary-global.vercel.app", type: "business", status: "live" },
-  { img: "/pf/zodiac.jpg", url: "https://www.zodiacleaguetournaments.com", type: "platform", status: "live" },
+export const PORTFOLIO: { slug: string; img: string; url: string; type: WorkType; status: WorkStatus }[] = [
+  { slug: "aiko", img: "/pf/aiko.jpg", url: "https://www.muuhouserealestase465.com", type: "property", status: "live" },
+  { slug: "pattaya", img: "/pf/pattaya.jpg", url: "https://pattaya.balehmstudio.com", type: "event", status: "closed" },
+  { slug: "praksa", img: "/pf/praksa.jpg", url: "https://praksa-esports-2026.vercel.app", type: "event", status: "closed" },
+  { slug: "boonsai", img: "/pf/boonsai.jpg", url: "https://boonsai-apartment.vercel.app", type: "business", status: "live" },
+  { slug: "luminary", img: "/pf/luminary.jpg", url: "https://luminary-global.vercel.app", type: "business", status: "live" },
+  { slug: "zodiac", img: "/pf/zodiac.jpg", url: "https://www.zodiacleaguetournaments.com", type: "platform", status: "live" },
 ];
+
+/** หน้ารายละเอียดผลงาน (K-BTS-WORK.1) · คีย์ = slug ใน PORTFOLIO · ว่าง = การ์ดลิงก์ไปเว็บเดิมเหมือนเดิม
+ *  เนื้อหาจริงรอพี่หยัดเลือก · ห้ามเขียนโจทย์/ผลลัพธ์/ตัวเลขของลูกค้าเอง */
+export const WORK_DETAILS: Record<string, WorkDetail> = {};
 
 export const TRUST = [
   { icon: "Globe", num: String(PORTFOLIO.filter((w) => w.status === "live").length) },
@@ -172,3 +181,47 @@ export const EXTRA_KEYS = ["schedule", "prepare", "area", "faq", "takeaway"] as 
 export type ExtraKey = (typeof EXTRA_KEYS)[number];
 /** หัวข้อที่มีข้อมูลจริง (ว่าง = ซ่อน) */
 export const visibleExtras = (extra: DetailExtra): ExtraKey[] => EXTRA_KEYS.filter((k) => extra[k].length > 0);
+
+// ---- บล็อกรอบสัมมนา / พื้นที่บริการ / วิธีชำระ (K-BTS-REF.5) · ค่าจริงว่างทั้งหมด รอข้อมูลพี่หยัด · ว่าง = ไม่แสดงอะไรเลย ----
+/** รอบสัมมนา (หน้า seminar) · รอบที่เลยวันปิดรับตามเวลาไทยหายเอง */
+export const SEMINAR_ROUNDS: SeminarRound[] = [];
+/** พื้นที่บริการและค่าเดินทางต่อแพ็กเกจ · แพ็กเกจที่ไม่มีคีย์ = ไม่แสดง */
+export const PACKAGE_AREA: Partial<Record<PackageSlug, AreaInfo>> = {};
+/** วิธีชำระและใบกำกับภาษี (แสดงท้ายหน้าแพ็กเกจทุกหน้าเมื่อมีข้อมูล) */
+export const PAYMENT_INFO: PaymentInfo = { methods: [], invoice: [] };
+
+// ---- ฟอร์มโทรกลับ / หน้า /contact (K-BTS-REF.2) · ค่าที่รอพี่หยัดอยู่ที่นี่ที่เดียว · ว่าง = ไม่แสดง ----
+/** หัวข้อที่อยากคุย: 6 แพ็กเกจ (รหัส = group ในตารางราคา) + other */
+export const CONTACT_TOPICS = ["buildDay", "ceoClass", "seminar", "agency", "protocol", "web", "other"] as const;
+export type ContactTopic = (typeof CONTACT_TOPICS)[number];
+export const CALLBACK_TIMES = ["any", "morning", "afternoon", "evening"] as const;
+/** เวลาตอบกลับของทีม · ว่าง = ซ่อนบรรทัด (รอข้อมูลจริง) */
+export const CONTACT_REPLY_TIME: L = { th: "", en: "" };
+/** ช่องรับข่าวสาร: เปิดได้เมื่อหน้า /privacy มีข้อ 6 (ข่าวสาร) ในนโยบาย · ช่องแยกจากช่องยินยอม และไม่ติ๊กไว้ก่อน */
+export const NEWS_POLICY_READY = true;
+/** ช่วงงบของ brief agency · ว่าง = ซ่อนช่อง · value ต้องไม่ซ้ำ */
+export const AGENCY_BUDGET_RANGES: { value: string; th: string; en: string }[] = [];
+/** ที่มาของฟอร์ม (ฝั่งเซิร์ฟเวอร์รับเฉพาะรายการนี้) */
+export const CALLBACK_SOURCES: string[] = ["home", "contact", ...PACKAGE_PAGES.map((p) => `package-${p.slug}`)];
+
+// ---- ตารางเทียบ + ผู้ช่วยหาคำตอบ (K-BTS-REF.3) ----
+/** จำนวนวันดูแลหลังส่งมอบ (ตัวเลขจากข้อมูลแพ็กเกจ v2) · null = ไม่มีตัวเลข → แสดงขีด */
+export const PACKAGE_CARE_DAYS: Record<PackageSlug, number | null> = {
+  "build-day": 30,
+  "ceo-class": 60,
+  seminar: 30,
+  agency: null,
+  protocol: null,
+  "web-ai": null,
+};
+
+// ---- ใบสรุปราคาที่พิมพ์ได้ (K-BTS-REF.4) · ค่าที่รอข้อมูลพี่หยัด/ผู้ทำบัญชี อยู่ที่นี่ที่เดียว ----
+/** สตูดิโอจด VAT หรือไม่: "unknown" (ยังไม่ระบุ) / "no" = ไม่แสดง VAT และหัก ณ ที่จ่ายเลย · "yes" = แสดงตามกติกา */
+export const VAT_REGISTERED: "unknown" | "yes" | "no" = "no";
+/** VAT 7% ใช้ถึง 30 ก.ย. 2570 (= 2027-09-30) · หลังวันนี้ไม่คิดจนกว่าจะแก้ค่านี้ */
+export const VAT = { rate: 0.07, validUntil: "2027-09-30" };
+/** หัก ณ ที่จ่ายค่าบริการ 3% เมื่อยอดก่อน VAT ต่อครั้งตั้งแต่ 1,000 บาท (อัตราในเอกสารต้นทางยังรอผู้ทำบัญชียืนยัน → แสดงเป็น "ประมาณการ" เสมอ) */
+export const WITHHOLDING = { rate: 0.03, threshold: 1000 };
+/** รายการดูแลโฆษณา: อัตราหักอาจเป็น 2% จึงไม่คำนวณรวม ให้ผู้ทำบัญชียืนยัน */
+export const AD_MANAGEMENT_ID = "4b";
+export const SUMMARY_STORAGE_KEY = "bts-summary-v1";

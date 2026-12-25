@@ -5,7 +5,9 @@ import { Footer } from "@/components/Footer";
 import { FloatButtons } from "@/components/FloatButtons";
 import { notFound } from "next/navigation";
 import { LANGS, alternatesFor, getDict, isLang, localePath, type Lang } from "@/lib/i18n";
-import { SITE_URL } from "@/lib/site-config";
+import { JsonLd } from "@/components/JsonLd";
+import { organizationLd, websiteLd } from "@/lib/seo";
+import { BRAND, LINE_URL, PHONE_TEL, SITE_URL, hasValue } from "@/lib/site-config";
 import "../globals.css";
 
 // ฟอนต์ในเครื่องทั้งหมด (ไม่โหลด Google ตอนรันไทม์)
@@ -72,6 +74,18 @@ export default async function RootLayout({
   return (
     <html lang={lang} className={`${thai.variable} ${inter.variable} ${bebas.variable}`}>
       <body>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              organizationLd(
+                { name: BRAND, url: SITE_URL, logo: `${SITE_URL}/icon.png`, description: t.meta.description, telephone: hasValue(PHONE_TEL) ? PHONE_TEL.replace("tel:", "") : undefined, lineUrl: hasValue(LINE_URL) ? LINE_URL : undefined },
+                false,
+              ),
+              websiteLd({ name: BRAND, url: SITE_URL, inLanguage: lang }, false),
+            ],
+          }}
+        />
         <Nav lang={lang} t={t} />
         <main>{children}</main>
         <Footer lang={lang} t={t} />

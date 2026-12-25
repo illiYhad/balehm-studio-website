@@ -1,9 +1,12 @@
+import { JsonLd } from "@/components/JsonLd";
+import { crumbs } from "@/lib/jsonld-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TemplateShot } from "@/components/TemplateShot";
 import { TEMPLATES } from "@/lib/content";
-import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
+import { getDict, isLang, localePath } from "@/lib/i18n";
+import { pageMeta } from "@/lib/meta";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -11,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
-  return { title: t.templates.pageTitle, description: t.templates.metaDescription, alternates: alternatesFor(lang, "/templates") };
+  return pageMeta({ lang, path: "/templates", title: t.templates.pageTitle, description: t.templates.metaDescription, ogLocale: t.meta.ogLocale });
 }
 
 export default async function TemplatesPage({ params }: Props) {
@@ -20,6 +23,7 @@ export default async function TemplatesPage({ params }: Props) {
   const t = getDict(lang);
   return (
     <>
+      <JsonLd data={crumbs(lang, [{ name: t.templates.pageTitle, path: "/templates" }])} />
       <div className="page-head">
         <div className="wrap">
           <div className="section-head">
@@ -32,11 +36,11 @@ export default async function TemplatesPage({ params }: Props) {
       <div className="page-body">
         <div className="wrap">
           <div className="tpl tpl-full">
-            {TEMPLATES.map((tp) => {
+            {TEMPLATES.map((tp, ti) => {
               const text = t.templates.items[tp.code];
               return (
                 <div className="card" key={tp.code}>
-                  <TemplateShot t={tp} sizes="(max-width: 900px) 100vw, 380px" />
+                  <TemplateShot t={tp} sizes="(max-width: 900px) 100vw, 380px" priority={ti === 0} />
                   <div className="body">
                     <span className="code">{tp.code}</span>
                     <h3>{tp.name}</h3>

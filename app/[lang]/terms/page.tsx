@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PendingPage } from "@/components/PendingPage";
-import { alternatesFor, getDict, isLang } from "@/lib/i18n";
+import { getDict, isLang } from "@/lib/i18n";
+import { pageMeta } from "@/lib/meta";
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  return { title: getDict(lang).footer.terms, alternates: alternatesFor(lang, "/terms") };
+  const t = getDict(lang);
+  // หน้าแบบ PendingPage (ไม่มีข้อความจริง) = noindex · เอาออกเมื่อเปลี่ยนเป็นข้อความจริง
+  return pageMeta({ lang, path: "/terms", title: t.footer.terms, description: t.legal.termsDesc, ogLocale: t.meta.ogLocale, noindex: true });
 }
 
 export default async function TermsPage({ params }: Props) {

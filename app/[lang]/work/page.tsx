@@ -1,7 +1,10 @@
+import { JsonLd } from "@/components/JsonLd";
+import { crumbs } from "@/lib/jsonld-data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import WorkGrid from "@/components/WorkGrid";
-import { alternatesFor, getDict, isLang } from "@/lib/i18n";
+import { getDict, isLang } from "@/lib/i18n";
+import { pageMeta } from "@/lib/meta";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -9,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
-  return { title: t.work.metaTitle, description: t.work.metaDescription, alternates: alternatesFor(lang, "/work") };
+  return pageMeta({ lang, path: "/work", title: t.work.metaTitle, description: t.work.metaDescription, ogLocale: t.meta.ogLocale });
 }
 
 export default async function WorkPage({ params }: Props) {
@@ -18,6 +21,7 @@ export default async function WorkPage({ params }: Props) {
   const t = getDict(lang);
   return (
     <>
+      <JsonLd data={crumbs(lang, [{ name: t.work.metaTitle, path: "/work" }])} />
       <div className="page-head">
         <div className="wrap">
           <div className="section-head">
@@ -29,7 +33,7 @@ export default async function WorkPage({ params }: Props) {
       </div>
       <div className="page-body">
         <div className="wrap">
-          <WorkGrid work={t.work} filter />
+          <WorkGrid lang={lang} work={t.work} filter />
         </div>
       </div>
     </>
