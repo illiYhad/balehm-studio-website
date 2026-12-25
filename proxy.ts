@@ -6,7 +6,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * - /th หรือ /th/... พิมพ์ตรง ๆ → redirect 308 ไปเส้นไม่มี prefix
  * matcher ยกเว้นไฟล์ static · api · _next
  */
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (pathname === "/th" || pathname.startsWith("/th/")) {
     const url = req.nextUrl.clone();
