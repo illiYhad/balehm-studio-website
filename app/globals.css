@@ -279,7 +279,7 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 /* มือถือ: ปุ่มเดียว ซ่อนในจอแรกและเมื่อไม่มี JavaScript (visibility: hidden = โฟกัสไม่ได้) · กดแล้วแยกเป็น LINE กับโทร */
 @media (max-width: 900px) {
   .float { align-items: flex-end; visibility: hidden; opacity: 0; pointer-events: none }
-  .float[data-ready][data-shown] { visibility: visible; opacity: 1; pointer-events: auto }
+  .float[data-ready][data-shown]:not([data-guard]) { visibility: visible; opacity: 1; pointer-events: auto }
   .float-toggle { display: inline-flex }
   .float-links { display: none }
   .float[data-open] .float-links { display: flex }

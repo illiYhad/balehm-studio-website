@@ -11,7 +11,7 @@ const phoneBlock = css.match(/@media \(max-width: 900px\) \{\s*\.float \{[\s\S]*
 
 test("phones: one toggle button, hidden on the first screen and without JavaScript (visibility hidden = not focusable)", () => {
   assert.match(phoneBlock, /\.float \{[^}]*visibility: hidden/);
-  assert.match(phoneBlock, /\.float\[data-ready\]\[data-shown\] \{[^}]*visibility: visible/);
+  assert.match(phoneBlock, /\.float\[data-ready\]\[data-shown\]:not\(\[data-guard\]\) \{[^}]*visibility: visible/);
   assert.match(phoneBlock, /\.float-links \{ display: none \}/);
   assert.match(phoneBlock, /\.float\[data-open\] \.float-links \{ display: flex \}/);
   assert.match(css, /\.float-toggle \{ display: none/);
@@ -20,7 +20,7 @@ test("phones: one toggle button, hidden on the first screen and without JavaScri
 
 test("the toggle shows after the first screen is scrolled past and closes when it hides", () => {
   assert.match(src, /window\.scrollY >= window\.innerHeight/);
-  assert.match(src, /if \(!shown\) setOpen\(false\)/);
+  assert.match(src, /const visible = shown && !guard/); // เดิม: if (!shown) setOpen(false) · ตอนนี้ปิดเมนูเมื่อ !visible (ซ่อนเพราะจอแรกหรือเพราะมีช่องกรอก)
 });
 
 test("toggle: 56px, named for screen readers in Thai and English, tells open or closed, keyboard operable", () => {
@@ -57,4 +57,15 @@ test("server HTML (th + en): toggle closed, links present, nothing marked ready 
     assert.match(float, /class="float-links" id="float-links"/, p);
     assert.equal((float.match(/<a /g) ?? []).length, 2, `${p} LINE and phone links`);
   }
+});
+
+test("the button hides while a field or main button is on screen, closes the menu and keeps focus off the page top", () => {
+  const src = readFileSync(new URL("../components/FloatButtons.tsx", import.meta.url), "utf8");
+  assert.match(src, /const GUARD = '#main input:not\(\[type="hidden"\]\), #main textarea, #main select, #main button, #main a\.btn'/);
+  assert.match(src, /new IntersectionObserver/);
+  assert.match(src, /const visible = shown && !guard/);
+  assert.match(src, /data-guard=\{guard \? "" : undefined\}/);
+  assert.match(src, /if \(visible\) return;\s*setOpen\(false\)/);
+  assert.match(src, /root\.current\.contains\(document\.activeElement\)[\s\S]*target\?\.focus\(\{ preventScroll: true \}\)/);
+  assert.match(src, /new MutationObserver/);
 });
