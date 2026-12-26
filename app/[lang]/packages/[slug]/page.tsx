@@ -10,6 +10,7 @@ import { BUNDLE_GROUPS, PACKAGE_AREA, PACKAGE_EXTRA, PAYMENT_INFO, SEMINAR_ROUND
 import type { ExtraKey } from "@/lib/content";
 import { alternatesFor, getDict, isLang, localePath } from "@/lib/i18n";
 import { hasValue, LINE_URL, SITE_URL } from "@/lib/site-config";
+import { OG_IMAGE } from "@/lib/meta";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = t.bundles.detail.pages[slug];
   const path = `/packages/${slug}`;
   const shareTitle = `${page.title} · Balehm Tech Studio`;
-  const images = [{ url: "/pkg/pkg-buildday.png", width: 1600, height: 900, alt: page.title }];
+  const images = [OG_IMAGE];
   return {
     title: page.title,
     description: page.metaDescription,
