@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitInquiry } from "@/app/actions";
-import { BUNDLE_GROUPS, ITEMS, PACKAGE_OPTIONS, TEMPLATES, quoteTotal } from "@/lib/content";
+import { BUNDLE_GROUPS, ITEMS, PACKAGE_OPTIONS, PORTFOLIO, TEMPLATES, quoteTotal } from "@/lib/content";
 import type { Dict, Lang } from "@/lib/i18n";
 import type { InquiryState } from "@/lib/inquiry";
 import { LINE_URL, hasValue } from "@/lib/site-config";
@@ -23,7 +23,10 @@ export function InquiryForm({ lang, t }: { lang: Lang; t: Dict }) {
       if (!ITEMS.some((i) => i.id === id)) return [];
       return [id === "3" ? `${t.bundles.items[id]} (${seats} ${t.bundles.seatsWord})` : t.bundles.items[id]];
     });
-  const prefill = quoted.length ? `${t.bundles.prefill} ${quoted.join(", ")}` : "";
+  // /work → "อยากได้แบบนี้" ส่ง ?work=<slug> มา · รับเฉพาะ slug ที่มีจริง · เติมชื่อผลงาน (ข้อมูลสาธารณะ) ลงข้อความ
+  const workIdx = PORTFOLIO.findIndex((w) => w.slug === params.get("work"));
+  const workLine = workIdx >= 0 ? `${t.work.prefill} ${t.work.items[workIdx].name}` : "";
+  const prefill = [quoted.length ? `${t.bundles.prefill} ${quoted.join(", ")}` : "", workLine].filter(Boolean).join("\n");
   const picked = TEMPLATES.find((tp) => tp.code === templateParam);
   const f = t.form;
 

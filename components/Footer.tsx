@@ -7,6 +7,8 @@ export function Footer({ lang, t }: { lang: Lang; t: Dict }) {
       <div className="wrap">
         <div>© 2026 Balehm Tech Studio · balehmstudio.com</div>
         <div className="links">
+          <Link href={localePath(lang, "/contact")}>{t.footer.contact}</Link>
+          <span aria-hidden="true">·</span>
           <Link href={localePath(lang, "/privacy")}>{t.footer.privacy}</Link>
           <span aria-hidden="true">·</span>
           <Link href={localePath(lang, "/terms")}>{t.footer.terms}</Link>

@@ -2,14 +2,15 @@
  * K-BTS-SPLIT.1 · ฟอร์มขอใบเสนอราคา balehmstudio.com → Google Sheet
  * วางโค้ดนี้ใน Extensions › Apps Script ของชีต "BTS Inquiries" แล้ว Deploy เป็น Web app (ดู README.md ในโฟลเดอร์เดียวกัน)
  *
- * - เว็บส่ง POST JSON: { secret, name, contact, business, package, template_code, message, consent_at, ip_hash }
+ * - เว็บส่ง POST JSON: { secret, name, contact, business, package, template_code, message, consent_at, ip_hash, source, topic, callback_time, news_consent }
  * - secret ต้องตรง Script Property INQUIRY_SECRET ไม่ตรง = ไม่บันทึก ตอบ { ok: false }
  * - บันทึก 1 แถวในแท็บ "inquiries" (สร้างหัวตารางให้ถ้ายังไม่มี) แล้วส่งอีเมลแจ้งเจ้าของสคริปต์
  * - อีเมลพัง (เช่นโควต้าเต็ม) ไม่ทำให้การบันทึกล้ม ยังตอบ { ok: true }
  * - ไฟล์นี้ไม่มีอีเมล / secret / URL จริง
  */
 var SHEET_NAME = "inquiries";
-var COLUMNS = ["created_at", "name", "contact", "business", "package", "template_code", "message", "consent_at", "ip_hash"];
+// เพิ่มคอลัมน์ได้เฉพาะ "ต่อท้าย" (แถวเก่าไม่เลื่อน) · 4 ตัวท้ายมาจาก K-BTS-REF.2
+var COLUMNS = ["created_at", "name", "contact", "business", "package", "template_code", "message", "consent_at", "ip_hash", "source", "topic", "callback_time", "news_consent"];
 
 function doPost(e) {
   var body;
@@ -60,7 +61,13 @@ function doPost(e) {
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-  if (sh.getLastRow() === 0) sh.appendRow(COLUMNS);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(COLUMNS);
+  } else if (sh.getLastColumn() < COLUMNS.length) {
+    // ชีตเก่ามีหัวตารางแค่ 9 ช่อง → เติมหัวตารางใหม่ต่อท้าย (ข้อมูลเดิมไม่ขยับ)
+    var have = sh.getLastColumn();
+    sh.getRange(1, have + 1, 1, COLUMNS.length - have).setValues([COLUMNS.slice(have)]);
+  }
   return sh;
 }
 

@@ -1,13 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { BUNDLE_GROUPS, MAX_SEATS, priceText, quoteTotal, type Total } from "@/lib/content";
+import { useEffect, useState } from "react";
+import { parseSavedSelection } from "@/lib/blocks";
+import { BUNDLE_GROUPS, ITEMS, MAX_SEATS, SUMMARY_STORAGE_KEY, priceText, quoteTotal, type Total } from "@/lib/content";
 import { localePath, type Dict, type Lang } from "@/lib/i18n";
 
-export default function QuoteCalculator({ lang, t }: { lang: Lang; t: Dict["bundles"] }) {
+export default function QuoteCalculator({ lang, t, openLabel }: { lang: Lang; t: Dict["bundles"]; openLabel: string }) {
   const [ids, setIds] = useState<string[]>([]);
   const [seats, setSeats] = useState(1);
+  // กลับมาจากใบสรุป: อ่านรายการที่เก็บไว้ (sessionStorage ตัวเดิม) · ตรวจค่าก่อนใช้ · ไม่มีค่า = ว่างเหมือนเดิม
+  useEffect(() => {
+    try {
+      const saved = parseSavedSelection(JSON.parse(sessionStorage.getItem(SUMMARY_STORAGE_KEY) ?? "null"), ITEMS.map((i) => i.id), MAX_SEATS);
+      if (saved) {
+        setIds(saved.ids);
+        setSeats(saved.seats);
+      }
+    } catch {
+      /* ค่าเสีย = ใช้ค่าว่าง */
+    }
+  }, []);
   const total = quoteTotal(ids, seats);
   const amount = (v: Total) => priceText({ min: v.min, max: v.max, plus: v.plus });
 
@@ -65,6 +78,17 @@ export default function QuoteCalculator({ lang, t }: { lang: Lang; t: Dict["bund
         )}
         <p className="muted">{t.note}</p>
       </div>
+      {ids.length > 0 && (
+        <Link
+          className="btn btn-ghost"
+          href={localePath(lang, "/summary")}
+          prefetch={false}
+          // เก็บรายการไว้ในเครื่อง (sessionStorage) ไม่ใส่ใน URL
+          onClick={() => sessionStorage.setItem(SUMMARY_STORAGE_KEY, JSON.stringify({ ids, seats: total.seats }))}
+        >
+          {openLabel}
+        </Link>
+      )}
       {ids.length > 0 && (
         <Link className="btn btn-primary" href={localePath(lang, `/?quote=${ids.join(",")}&seats=${total.seats}#contact`)}>
           {t.calc.fill}

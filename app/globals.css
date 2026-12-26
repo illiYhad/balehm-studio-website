@@ -204,6 +204,7 @@ button.chip { color: var(--text-primary); font: inherit; cursor: pointer }
 button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: var(--accent-500); color: var(--text-on-accent) }
 .status { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 600; color: var(--text-secondary) }
 .status-live { border-color: rgba(34,197,94,.5); color: #4ADE80 }
+.status-internal, .status-legacy { color: var(--text-secondary) }
 .status-prototype { border-color: var(--accent-500); color: var(--accent-400) }
 .bundle h2 { font-size: 22px }
 .bundle-img { display: block; width: calc(100% + 2 * var(--space-6)); max-width: none; height: auto; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0; border-radius: calc(var(--radius-outer) - 1px) calc(var(--radius-outer) - 1px) 0 0 }
@@ -270,9 +271,102 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 .detail-prices dt, .detail-faq dt { font-size: 14px; color: var(--text-secondary) }
 .detail-prices dd, .detail-faq dd { margin: 0; color: var(--text-secondary); font-size: 14px }
 .detail-prices dd b { font-family: var(--font-display); font-size: 26px; color: var(--text-primary); font-variant-numeric: tabular-nums }
+.detail-block h3 { font-size: 16px; margin: var(--space-4) 0 var(--space-2); color: var(--text-primary) }
+.detail-block ul + h2 { margin-top: var(--space-6) }
+.rounds li { line-height: 1.6 }
+.rounds a { color: var(--accent-400) }
 .detail-cta { display: flex; flex-wrap: wrap; gap: var(--space-3) }
 .detail-block ul { list-style: none; padding-left: 0 }
 .detail-block ul li::before { content: "✓"; color: var(--accent-400); font-weight: 700; margin-right: var(--space-2) }
 .detail-block ol { list-style: decimal }
 .detail-block ul.not-included li::before { content: "—"; color: var(--text-secondary) }
 .nav .btn { white-space: nowrap }
+
+/* ฟอร์มโทรกลับ + หน้า /contact (K-BTS-REF.2) */
+.callback h2 { font-size: 22px; margin: 0 }
+.check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 14px; color: var(--text-secondary); cursor: pointer }
+.check-link { color: var(--accent-400); text-decoration: underline; text-underline-offset: 3px }
+.check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent-500) }
+.contact-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start }
+.contact-page .contact-side { display: flex; flex-direction: column; gap: var(--space-4) }
+.contact-page h2 { font-size: 22px; margin: 0 }
+.topics { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); color: var(--text-secondary) }
+.topics li::before { content: "✓"; color: var(--accent-400); font-weight: 700; margin-right: var(--space-2) }
+.detail .callback { margin-top: var(--space-2) }
+@media (max-width: 900px) { .contact-page { grid-template-columns: minmax(0, 1fr) } }
+
+/* ตารางเทียบแพ็กเกจ + ช่วยหาคำตอบ (K-BTS-REF.3) */
+.compare { margin-top: var(--space-12) }
+.compare h2 { margin: 0 0 var(--space-2) }
+.compare-hint { display: none; margin: 0 0 var(--space-3); font-size: 14px }
+.compare-scroll { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-inner) }
+.compare-scroll:focus-visible { outline: 2px solid var(--accent-500); outline-offset: 2px }
+.compare table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary) }
+.compare thead th { color: var(--text-primary); font-size: 13px; white-space: nowrap }
+.compare tbody th a { color: var(--text-primary); font-weight: 600 }
+.compare td b { color: var(--text-primary); font-variant-numeric: tabular-nums }
+.compare tr:last-child > * { border-bottom: 0 }
+.helper { margin-top: var(--space-8) }
+.helper-panel { margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4) }
+.helper-panel h2 { font-size: 22px; margin: 0 }
+.helper-label { margin: 0; font-size: 14px; color: var(--text-secondary) }
+.helper-topics { display: flex; flex-wrap: wrap; gap: var(--space-2) }
+.helper-topics .chip { cursor: pointer; font: inherit }
+.helper-form { display: flex; flex-direction: column; gap: var(--space-1) }
+.helper-form label { font-size: 14px; color: var(--text-secondary) }
+.compare-name { color: var(--text-secondary) }
+.helper-row { display: flex; gap: var(--space-3) }
+.helper-row input { flex: 1; min-width: 0; height: 48px; border-radius: var(--radius-inner); border: 1px solid var(--border-subtle); background: var(--bg-card-800); color: var(--text-primary); padding: 0 var(--space-4); font: inherit }
+.helper-result { display: flex; flex-direction: column; gap: var(--space-3) }
+.helper-result dl { margin: 0; display: flex; flex-direction: column; gap: var(--space-2) }
+.helper-result dt { font-size: 13px; color: var(--text-secondary) }
+.helper-result dd { margin: 0; color: var(--text-primary) }
+@media (max-width: 900px) { .compare-hint { display: block } .helper-row { flex-direction: column } .helper-row input { flex: none; height: 48px } }
+.helper-result a:not(.btn) { color: var(--accent-400); text-decoration: underline; text-underline-offset: 3px }
+
+/* ใบสรุปราคาที่พิมพ์ได้ /summary (K-BTS-REF.4) */
+.sum-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-6) }
+.sum-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-8); align-items: start }
+.summary-sheet { background: #fff; color: #111; border-radius: var(--radius-inner); padding: var(--space-8); font-size: 15px; line-height: 1.5 }
+.summary-sheet h1 { font-size: 26px; margin: 0; color: #111 }
+.summary-sheet h2 { font-size: 17px; margin: var(--space-6) 0 var(--space-2); color: #111 }
+.summary-sheet p { margin: var(--space-1) 0; color: #333 }
+.summary-sheet .sum-flag { font-weight: 700; color: #b3121a }
+.summary-sheet .pre { white-space: pre-line }
+.summary-sheet table { width: 100%; border-collapse: collapse }
+.summary-sheet td { padding: 6px 0; border-bottom: 1px solid #ddd; vertical-align: top; color: #222 }
+.summary-sheet td.num { text-align: right; white-space: nowrap; padding-left: var(--space-4); font-variant-numeric: tabular-nums }
+.summary-sheet tr.strong td { font-weight: 700; color: #000 }
+.sum-notes { margin: var(--space-6) 0 0; padding-left: 20px; color: #333; font-size: 14px }
+.sum-billing { display: flex; flex-direction: column; gap: var(--space-4) }
+.sum-billing h2 { font-size: 18px; margin: 0 }
+.sum-billing textarea { height: 96px }
+@media (max-width: 900px) { .sum-grid { grid-template-columns: minmax(0, 1fr) } .summary-sheet { padding: 20px } }
+/* ขอบกระดาษ 0 เฉพาะใบสรุป (named page) · หน้าอื่นใช้ขอบปกติของเบราว์เซอร์
+   margin ของ @page ไม่ถูกทาสีใน PDF (เห็นเป็นสีดำ) จึงใช้ margin 0 + padding บนแผ่นใบสรุป */
+@page summary { size: A4; margin: 0 }
+.summary-sheet { page: summary }
+@media print {
+  html.summary-print, html.summary-print body { background: #fff !important; color: #111 }
+  body:has(.summary-sheet) .nav, body:has(.summary-sheet) footer, body:has(.summary-sheet) .float, .no-print { display: none !important }
+  body:has(.summary-sheet) .page-body { padding: 0 }
+  body:has(.summary-sheet) .wrap { max-width: none; padding: 0 }
+  .sum-grid { display: block }
+  .summary-sheet { border-radius: 0; padding: 14mm; font-size: 12pt; overflow: visible; box-sizing: border-box; min-height: 297mm }
+  .summary-sheet table, .summary-sheet .sum-block { break-inside: avoid }
+}
+
+/* คลังผลงาน (K-BTS-WORK.1 + REF.6) */
+.work-search { flex: 1 1 260px; max-width: 360px; margin: 0 }
+.work-search input { width: 100%; height: 48px }
+.pf-item { display: flex; flex-direction: column; gap: var(--space-3) }
+.pf-item .card { flex: 1 }
+.pf-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) }
+.pf-extra { display: block }
+.pf-list { margin: var(--space-2) 0 0; padding-left: var(--space-4); color: var(--text-secondary); font-size: 13px; line-height: 1.6 }
+.work-hero { position: relative; aspect-ratio: 16/10; border-radius: var(--radius-outer); overflow: hidden; background: var(--bg-card-800) }
+.work-hero img, .work-shot img { object-fit: cover }
+.work-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) }
+.work-shot { position: relative; aspect-ratio: 16/10; border-radius: var(--radius-inner); overflow: hidden; background: var(--bg-card-800) }
+@media (max-width: 900px) { .work-gallery { grid-template-columns: minmax(0, 1fr) } }

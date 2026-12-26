@@ -3,6 +3,8 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { getDict, isLang } from "@/lib/i18n";
+import { callbackMessage, validateCallback } from "@/lib/callback";
+import { AGENCY_BUDGET_RANGES, CALLBACK_SOURCES, CALLBACK_TIMES, CONTACT_TOPICS, NEWS_POLICY_READY } from "@/lib/content";
 import { validateInquiry, type InquiryState } from "@/lib/inquiry";
 
 async function clientIpHash(): Promise<string> {
@@ -69,4 +71,46 @@ export async function submitInquiry(_prev: InquiryState, form: FormData): Promis
   });
   if (!saved) return { ok: false, fallback: true, message: FAIL };
   return { ok: true, message: OK };
+}
+
+/**
+ * ฟอร์มให้ทีมโทรกลับ (K-BTS-REF.2) — ส่งทางเดิม (Apps Script → Google Sheet) · ข้อมูลใหม่ส่งเป็นคีย์ใหม่ และต่อท้ายช่อง message ด้วย
+ * (ชีตเก่าที่ยังไม่อัปเดตสคริปต์จะไม่ทำให้ข้อมูลหาย) · ไม่ export อย่างอื่นจากไฟล์นี้
+ */
+export async function submitCallback(_prev: InquiryState, form: FormData): Promise<InquiryState> {
+  const lang = String(form.get("lang") ?? "");
+  const m = getDict(isLang(lang) ? lang : "th").callback;
+  if (String(form.get("website") ?? "") !== "") return { ok: true, message: m.ok };
+
+  const parsed = validateCallback(form, m, {
+    topics: CONTACT_TOPICS,
+    sources: CALLBACK_SOURCES,
+    times: CALLBACK_TIMES,
+    budgets: AGENCY_BUDGET_RANGES.map((b) => b.value),
+    newsReady: NEWS_POLICY_READY,
+  });
+  if (!parsed.ok) return { ok: false, message: parsed.message };
+
+  const url = process.env.INQUIRY_WEBHOOK_URL?.trim();
+  const secret = process.env.INQUIRY_WEBHOOK_SECRET;
+  if (!url || !secret) return { ok: false, fallback: true, message: m.closed };
+
+  const v = parsed.value;
+  const saved = await postInquiry(url, {
+    secret,
+    name: v.name,
+    contact: v.contact,
+    business: "",
+    package: "",
+    template_code: "",
+    message: callbackMessage(v),
+    consent_at: new Date().toISOString(),
+    ip_hash: await clientIpHash(),
+    source: v.source,
+    topic: v.topic,
+    callback_time: v.callbackTime,
+    news_consent: v.newsConsent ? "yes" : "no",
+  });
+  if (!saved) return { ok: false, fallback: true, message: m.fail };
+  return { ok: true, message: m.ok };
 }
