@@ -293,6 +293,7 @@ button.chip[aria-pressed="true"] { background: var(--accent-500); border-color: 
 /* ฟอร์มโทรกลับ + หน้า /contact (K-BTS-REF.2) */
 .callback h2 { font-size: 22px; margin: 0 }
 .check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 14px; color: var(--text-secondary); cursor: pointer }
+.form-policy { font-size: 14px; margin: 0 }
 .check-link { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px }
 .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent-500) }
 .contact-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start }

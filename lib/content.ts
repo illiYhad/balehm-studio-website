@@ -117,7 +117,10 @@ export const MAX_SEATS = 100;
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 export const priceText = (p: { min: number; max?: number; plus?: boolean }) =>
-  p.max && p.max !== p.min ? `${fmt(p.min)}–${fmt(p.max)}` : `${fmt(p.min)}${p.plus ? "+" : ""}`;
+  `${p.max && p.max !== p.min ? `${fmt(p.min)}–${fmt(p.max)}` : fmt(p.min)}${p.plus ? "+" : ""}`;
+
+/** ช่องจำนวนที่นั่งตอนออกจากช่อง: ว่าง/0/ไม่ใช่ตัวเลข = 1 · เกิน MAX_SEATS = MAX_SEATS · ทศนิยมปัดลง */
+export const normalizeSeats = (raw: string | number) => Math.min(MAX_SEATS, Math.max(1, Math.floor(Number(raw)) || 1));
 
 export type Total = { min: number; max: number; plus: boolean };
 

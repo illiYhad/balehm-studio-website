@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { parseSavedSelection } from "@/lib/blocks";
-import { BUNDLE_GROUPS, ITEMS, MAX_SEATS, SUMMARY_STORAGE_KEY, priceText, quoteTotal, type Total } from "@/lib/content";
+import { BUNDLE_GROUPS, ITEMS, MAX_SEATS, SUMMARY_STORAGE_KEY, normalizeSeats, priceText, quoteTotal, type Total } from "@/lib/content";
 import { localePath, type Dict, type Lang } from "@/lib/i18n";
 
 export default function QuoteCalculator({ lang, t, openLabel }: { lang: Lang; t: Dict["bundles"]; openLabel: string }) {
   const [ids, setIds] = useState<string[]>([]);
   const [seats, setSeats] = useState(1);
+  // ข้อความในช่อง: พิมพ์ลบให้ว่างได้ · ราคาคิดจาก seats ที่ถูกจำกัดแล้วเสมอ · ออกจากช่องแล้วค่อยปรับเป็น 1–MAX_SEATS
+  const [seatsText, setSeatsText] = useState("1");
   // กลับมาจากใบสรุป: อ่านรายการที่เก็บไว้ (sessionStorage ตัวเดิม) · ตรวจค่าก่อนใช้ · ไม่มีค่า = ว่างเหมือนเดิม
   useEffect(() => {
     try {
@@ -16,6 +18,7 @@ export default function QuoteCalculator({ lang, t, openLabel }: { lang: Lang; t:
       if (saved) {
         setIds(saved.ids);
         setSeats(saved.seats);
+        setSeatsText(String(saved.seats));
       }
     } catch {
       /* ค่าเสีย = ใช้ค่าว่าง */
@@ -50,7 +53,17 @@ export default function QuoteCalculator({ lang, t, openLabel }: { lang: Lang; t:
       {ids.includes("3") && (
         <div className="field calc-seats">
           <label htmlFor="seats">{t.calc.seats}</label>
-          <input id="seats" type="number" inputMode="numeric" min={1} max={MAX_SEATS} value={seats} onChange={(e) => setSeats(Number(e.target.value))} />
+          <input id="seats" type="number" inputMode="numeric" min={1} max={MAX_SEATS} value={seatsText}
+            onChange={(e) => {
+              setSeatsText(e.target.value);
+              setSeats(Number(e.target.value));
+            }}
+            onBlur={() => {
+              const n = normalizeSeats(seatsText);
+              setSeats(n);
+              setSeatsText(String(n));
+            }}
+          />
         </div>
       )}
       <div className="calc-total" role="status">
