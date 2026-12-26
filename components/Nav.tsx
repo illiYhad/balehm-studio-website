@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LangSwitch } from "@/components/LangSwitch";
+import { MenuBar } from "@/components/MenuBar";
+import { navItems } from "@/components/nav-items";
 import { localePath, type Dict, type Lang } from "@/lib/i18n";
 
-const MENU = ["services", "pricing", "work", "templates", "faq"] as const;
-
 export function Nav({ lang, t }: { lang: Lang; t: Dict }) {
+  const items = navItems(lang, t);
   return (
     <nav className="nav" aria-label={t.nav.aria}>
       <div className="wrap">
@@ -14,10 +15,9 @@ export function Nav({ lang, t }: { lang: Lang; t: Dict }) {
           <span>BALEHM TECH STUDIO</span>
         </Link>
         <div className="menu">
-          <Link href={localePath(lang, "/packages")}>{t.nav.menu.packages}</Link>
-          {MENU.map((m) => (
-            <Link key={m} href={localePath(lang, `/#${m}`)}>
-              {t.nav.menu[m]}
+          {items.map((i) => (
+            <Link key={i.key} href={i.href}>
+              {i.label}
             </Link>
           ))}
         </div>
@@ -28,6 +28,7 @@ export function Nav({ lang, t }: { lang: Lang; t: Dict }) {
           </Link>
         </div>
       </div>
+      <MenuBar items={items} />
     </nav>
   );
 }
