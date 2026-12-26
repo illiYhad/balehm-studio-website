@@ -20,8 +20,8 @@ export default function NotFound() {
           <Link className="btn btn-primary" href={p || "/"}>
             {t.home}
           </Link>
-          <Link className="btn btn-ghost" href={`${p}/templates`}>
-            {t.templates}
+          <Link className="btn btn-ghost" href={`${p}/packages`}>
+            {t.packages}
           </Link>
         </div>
       </div>
