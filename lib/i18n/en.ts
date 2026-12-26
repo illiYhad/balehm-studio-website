@@ -459,6 +459,6 @@ export const en: Dict = {
     unit: { once: "THB", month: "THB / month", person: "THB / person" } as Record<string, string>,
   },
   footer: { contact: "Contact", privacy: "Privacy policy", terms: "Terms of use" },
-  float: { phone: "Call" },
+  float: { phone: "Call", open: "Open contact buttons (LINE and phone)", close: "Close contact buttons" },
   legal: { notice: "This translation is for convenience. The Thai version prevails.", pending: "Content coming soon from the site owner.", privacyDesc: "Privacy policy of the Balehm Tech Studio website", termsDesc: "Terms of use of the Balehm Tech Studio website" },
 };
