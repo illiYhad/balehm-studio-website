@@ -4,7 +4,8 @@ import { startTransition, useActionState, useEffect, useRef, useState } from "re
 import { useSearchParams } from "next/navigation";
 import { submitInquiry } from "@/app/actions";
 import { BUNDLE_GROUPS, ITEMS, PACKAGE_OPTIONS, PORTFOLIO, TEMPLATES, quoteTotal } from "@/lib/content";
-import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/path";
 import type { InquiryState } from "@/lib/inquiry";
 import { LINE_URL, hasValue } from "@/lib/site-config";
 import { newRequestId } from "@/lib/webhook";
