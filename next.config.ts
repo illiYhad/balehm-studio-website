@@ -12,6 +12,8 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  // AVIF ก่อน แล้วค่อย WebP สำหรับเบราว์เซอร์ที่เปิด AVIF ไม่ได้
+  images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [{ source: "/(.*)", headers: SECURITY_HEADERS }];
   },
