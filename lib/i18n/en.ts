@@ -23,7 +23,7 @@ export const en: Dict = {
     lead: "No website builders and no yearly platform rent. We build on Next.js with a real database and an admin panel you can edit yourself, then hand over an AI assistant already trained on your business.",
     ctaLine: "Free consultation on LINE",
     ctaPricing: "See pricing",
-    badgeAlt: "BTS badge",
+    badgeAlt: "Balehm badge",
   },
   trust: [
     { unit: "", label: "Websites live today" },
@@ -422,6 +422,7 @@ export const en: Dict = {
     lead: "Pick what you would like to talk about, then reach us the way that suits you, or leave a number and we will call you.",
     topicsTitle: "What we can talk about",
     channels: "Ways to reach us",
+    nameStory: "Balehm comes from the founder's family name, บ้าเหล็ม, written the way it sounds in English.",
   },
   summary: {
     metaTitle: "Price summary",

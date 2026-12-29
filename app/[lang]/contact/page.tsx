@@ -43,6 +43,9 @@ export default async function ContactPage({ params }: Props) {
   const t = getDict(lang);
   const p = t.contactPage;
   const reply = CONTACT_REPLY_TIME[lang];
+  // The family name is wrapped on its own so a narrow screen never breaks it in the middle.
+  const familyName = "บ้าเหล็ม";
+  const [storyStart, storyEnd] = p.nameStory.split(familyName);
   return (
     <>
       <JsonLd data={crumbs(lang, [{ name: t.contactPage.metaTitle, path: "/contact" }])} />
@@ -89,6 +92,13 @@ export default async function ContactPage({ params }: Props) {
             )}
           </div>
           <CallbackForm lang={lang} t={t} source="contact" />
+        </div>
+        <div className="wrap">
+          <p className="muted name-story">
+            {storyStart}
+            <span>{familyName}</span>
+            {storyEnd}
+          </p>
         </div>
       </div>
     </>
