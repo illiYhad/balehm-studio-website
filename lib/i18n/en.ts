@@ -23,7 +23,7 @@ export const en: Dict = {
     lead: "No website builders and no yearly platform rent. We build on Next.js with a real database and an admin panel you can edit yourself, then hand over an AI assistant already trained on your business.",
     ctaLine: "Free consultation on LINE",
     ctaPricing: "See pricing",
-    badgeAlt: "BTS badge",
+    badgeAlt: "Balehm badge",
   },
   trust: [
     { unit: "", label: "Websites live today" },

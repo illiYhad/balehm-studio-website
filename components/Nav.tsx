@@ -12,8 +12,10 @@ export function Nav({ lang, t }: { lang: Lang; t: Pick<Dict, "nav"> }) {
     <nav className="nav" aria-label={t.nav.aria}>
       <div className="wrap">
         <Link className="brand" href={localePath(lang, "/")}>
-          <Image src="/BTS_badge_256.png" alt="" width={40} height={40} priority />
-          <span>BALEHM TECH STUDIO</span>
+          <Image src="/balehm-icon-dark-256.png" alt="" width={40} height={40} priority />
+          <span className="brand-text">
+            <span className="brand-name">Balehm</span> <span className="brand-sub">Tech Studio</span>
+          </span>
         </Link>
         <div className="menu">
           {items.map((i) => (

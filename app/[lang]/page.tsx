@@ -44,7 +44,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
           </div>
           <div className="hero-badge">
-            <Image src="/BTS_badge_1024.png" alt={t.hero.badgeAlt} width={380} height={380} priority sizes="(max-width: 900px) 200px, 380px" />
+            <Image src="/balehm-icon-dark-1024.png" alt={t.hero.badgeAlt} width={380} height={380} priority sizes="(max-width: 900px) 200px, 380px" />
           </div>
         </div>
       </header>
