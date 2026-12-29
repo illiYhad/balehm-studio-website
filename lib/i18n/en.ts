@@ -422,6 +422,7 @@ export const en: Dict = {
     lead: "Pick what you would like to talk about, then reach us the way that suits you, or leave a number and we will call you.",
     topicsTitle: "What we can talk about",
     channels: "Ways to reach us",
+    nameStory: "Balehm comes from the founder's family name, บ้าเหล็ม, written the way it sounds in English.",
   },
   summary: {
     metaTitle: "Price summary",

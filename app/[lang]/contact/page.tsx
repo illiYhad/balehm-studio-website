@@ -90,6 +90,9 @@ export default async function ContactPage({ params }: Props) {
           </div>
           <CallbackForm lang={lang} t={t} source="contact" />
         </div>
+        <div className="wrap">
+          <p className="muted name-story">{p.nameStory}</p>
+        </div>
       </div>
     </>
   );
