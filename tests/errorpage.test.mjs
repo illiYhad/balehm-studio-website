@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
 import { ERROR_PAGE } from "../lib/i18n/error-page.ts";
 
 // Render error.tsx and global-error.tsx for real: transpile with the project's TypeScript,
@@ -43,7 +42,7 @@ async function load(rel, out) {
   }).outputText;
   js = js.replace(/from "([^"]+)"/g, (m, spec) => (stubFile[spec] ? `from "${stubFile[spec]}"` : m)).replace(/^import "\.\/globals\.css";$/m, "");
   writeFileSync(new URL(out, work), js);
-  return (await import(pathToFileURL(new URL(out, work).pathname.replace(/^\//, "")).href)).default;
+  return (await import(new URL(out, work).href)).default;
 }
 
 const ErrorPage = await load("app/[lang]/error.tsx", "error.mjs");
