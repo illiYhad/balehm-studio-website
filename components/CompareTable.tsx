@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BUNDLE_GROUPS, PACKAGE_CARE_DAYS, PACKAGE_PAGES, priceText } from "@/lib/content";
-import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/path";
 
 /** ตารางเทียบ 6 แพ็กเกจ · ราคาจาก BUNDLE_GROUPS (priceText) ตัวเดียวกับการ์ด · ค่าที่ไม่มี = ขีด · มือถือเลื่อนในกรอบ */
 export function CompareTable({ lang, t }: { lang: Lang; t: Dict["bundles"] }) {

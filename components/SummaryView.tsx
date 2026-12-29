@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AD_MANAGEMENT_ID, ITEMS, MAX_SEATS, SUMMARY_STORAGE_KEY, VAT, VAT_REGISTERED, WITHHOLDING, quoteTotal } from "@/lib/content";
-import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/path";
 import { parseSavedSelection } from "@/lib/blocks";
 import { amtText, bangkokYmd, computeSummary, lineItems, vatIsActive, type Amt, type Payer, type PaymentLine } from "@/lib/summary";
 

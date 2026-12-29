@@ -11,26 +11,9 @@ import { organizationLd, websiteLd } from "@/lib/seo";
 import { BRAND, LINE_URL, PHONE_TEL, SITE_URL, hasValue } from "@/lib/site-config";
 import "../globals.css";
 
-// ฟอนต์ในเครื่องทั้งหมด (ไม่โหลด Google ตอนรันไทม์)
-const thai = localFont({
-  variable: "--nf-thai",
-  display: "swap",
-  src: [
-    { path: "./fonts/noto-sans-thai-400.woff2", weight: "400" },
-    { path: "./fonts/noto-sans-thai-500.woff2", weight: "500" },
-    { path: "./fonts/noto-sans-thai-600.woff2", weight: "600" },
-    { path: "./fonts/noto-sans-thai-700.woff2", weight: "700" },
-  ],
-});
-const inter = localFont({
-  variable: "--nf-inter",
-  display: "swap",
-  src: [
-    { path: "./fonts/inter-400.woff2", weight: "400" },
-    { path: "./fonts/inter-600.woff2", weight: "600" },
-    { path: "./fonts/inter-700.woff2", weight: "700" },
-  ],
-});
+// ฟอนต์ในเครื่องทั้งหมด (ไม่โหลด Google ตอนรันไทม์) · ไทยและ Inter เป็นไฟล์เดียวแบบ variable น้ำหนัก 400–700
+const thai = localFont({ variable: "--nf-thai", display: "swap", src: "./fonts/noto-sans-thai-var-400-700.woff2", weight: "400 700" });
+const inter = localFont({ variable: "--nf-inter", display: "swap", src: "./fonts/inter-var-400-700.woff2", weight: "400 700" });
 const bebas = localFont({ variable: "--nf-bebas", display: "swap", src: "./fonts/bebas-neue-400.woff2" });
 
 export const dynamicParams = false;

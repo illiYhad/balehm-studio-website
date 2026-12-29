@@ -1,4 +1,5 @@
-import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/path";
 
 /** รายการเมนูหลัก · แหล่งเดียวของเมนูจอกว้าง (Nav) และแถบเลื่อนบนมือถือ (MenuBar) */
 const MENU = ["services", "pricing", "work", "templates", "faq"] as const;
@@ -7,7 +8,7 @@ const OWN_PAGE: Partial<Record<(typeof MENU)[number], string>> = { work: "/work"
 
 export type NavItem = { key: string; href: string; label: string; page?: string };
 
-export function navItems(lang: Lang, t: Dict): NavItem[] {
+export function navItems(lang: Lang, t: Pick<Dict, "nav">): NavItem[] {
   return [
     { key: "packages", href: localePath(lang, "/packages"), label: t.nav.menu.packages, page: "/packages" },
     ...MENU.map((m) => ({ key: m, href: localePath(lang, `/#${m}`), label: t.nav.menu[m], page: OWN_PAGE[m] })),

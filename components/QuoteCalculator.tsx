@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { parseSavedSelection } from "@/lib/blocks";
 import { BUNDLE_GROUPS, ITEMS, MAX_SEATS, SUMMARY_STORAGE_KEY, normalizeSeats, priceText, quoteTotal, type Total } from "@/lib/content";
-import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/path";
 
 export default function QuoteCalculator({ lang, t, openLabel }: { lang: Lang; t: Dict["bundles"]; openLabel: string }) {
   const [ids, setIds] = useState<string[]>([]);

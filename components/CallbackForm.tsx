@@ -3,7 +3,8 @@
 import { startTransition, useActionState, useEffect, useState } from "react";
 import { submitCallback } from "@/app/actions";
 import { AGENCY_BUDGET_RANGES, CALLBACK_TIMES, CONTACT_TOPICS, NEWS_POLICY_READY } from "@/lib/content";
-import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/path";
 import type { InquiryState } from "@/lib/inquiry";
 import { LINE_URL, hasValue } from "@/lib/site-config";
 import { newRequestId } from "@/lib/webhook";

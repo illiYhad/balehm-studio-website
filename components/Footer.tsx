@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/path";
 
-export function Footer({ lang, t }: { lang: Lang; t: Dict }) {
+export function Footer({ lang, t }: { lang: Lang; t: Pick<Dict, "footer"> }) {
   return (
     <footer>
       <div className="wrap">

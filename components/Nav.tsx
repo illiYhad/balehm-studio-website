@@ -3,9 +3,10 @@ import Link from "next/link";
 import { LangSwitch } from "@/components/LangSwitch";
 import { MenuBar } from "@/components/MenuBar";
 import { navItems } from "@/components/nav-items";
-import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/path";
 
-export function Nav({ lang, t }: { lang: Lang; t: Dict }) {
+export function Nav({ lang, t }: { lang: Lang; t: Pick<Dict, "nav"> }) {
   const items = navItems(lang, t);
   return (
     <nav className="nav" aria-label={t.nav.aria}>

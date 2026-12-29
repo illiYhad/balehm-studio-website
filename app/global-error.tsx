@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { getDict } from "@/lib/i18n";
-import { ERROR_PAGE } from "@/lib/i18n/error-page";
+import { ERROR_CHROME, ERROR_PAGE } from "@/lib/i18n/error-page";
 import "./globals.css";
 
 // ฟอนต์ของเว็บโหลดใน layout หลักซึ่งถูกแทนที่อยู่ จึงใช้ฟอนต์ระบบแทน
@@ -19,7 +18,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
   return (
     <html lang={lang} style={SYSTEM_FONTS}>
       <body>
-        <Nav lang={lang} t={getDict(lang)} />
+        <Nav lang={lang} t={ERROR_CHROME[lang]} />
         <main id="main" tabIndex={-1}>
           <div className="center-page">
             <div className="wrap">
@@ -36,7 +35,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
             </div>
           </div>
         </main>
-        <Footer lang={lang} t={getDict(lang)} />
+        <Footer lang={lang} t={ERROR_CHROME[lang]} />
       </body>
     </html>
   );

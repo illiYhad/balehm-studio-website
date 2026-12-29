@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { NO_LINK_STATUS, PORTFOLIO, WORK_DETAILS, type WorkType } from "@/lib/content";
-import { localePath, type Dict, type Lang } from "@/lib/i18n";
+import type { Dict, Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/path";
 import { hasText, matchesQuery, safeHttps, visibleFields, workDetails } from "@/lib/work";
 
 /** filter = ค้นหา + ชิปกรอง + ตัวนับ (หน้า /work) · หน้าแรกใช้แบบไม่กรอง
