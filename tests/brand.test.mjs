@@ -42,11 +42,19 @@ test("the contact page tells where the name comes from, in both languages, with 
     // The sentence is matched whole, so nothing can be added around the family name.
     assert.ok(read(f).includes(`nameStory: "${text}",`), f);
   }
-  assert.match(read("app/[lang]/contact/page.tsx"), /\{p\.nameStory\}/);
+  assert.match(read("app/[lang]/contact/page.tsx"), /p\.nameStory/);
 });
 
 test("the built contact pages show the name story", { skip: !built && "no build output" }, () => {
   for (const [lang, start] of [["th", "ชื่อ Balehm มาจากนามสกุล"], ["en", "Balehm comes from the founder"]]) {
     assert.ok(read(join(outDir, lang, "contact.html")).includes(start), lang);
+  }
+});
+
+test("the built contact pages keep the family name in one piece", { skip: !built && "no build output" }, () => {
+  assert.match(read("app/globals.css"), /\.name-story span \{ white-space: nowrap \}/);
+  for (const lang of ["th", "en"]) {
+    const [, story] = read(join(outDir, lang, "contact.html")).match(/<p class="muted name-story">(.*?)<\/p>/) ?? [];
+    assert.ok(story?.includes("<span>บ้าเหล็ม</span>"), lang);
   }
 });
